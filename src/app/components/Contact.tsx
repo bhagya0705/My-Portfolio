@@ -63,7 +63,7 @@ const socials = [
   {
     icon: SiLeetcode,
     name: "LeetCode",
-    handle: "600+ Problems Solved",
+    handle: "700+ solved / 1734 rating",
     url: "https://leetcode.com/u/bhagya_0705",
     color: "text-yellow-400 hover:text-yellow-300",
   },
@@ -153,7 +153,7 @@ export function Contact() {
               </span>
             </h1>
             <p className="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
-              I am open to software engineering internships for Summer 2026, technical collaborations, and discussing full-stack & AI architecture.
+              Get in touch about software engineering roles or a project we could build together.
             </p>
           </motion.div>
         </div>
@@ -171,7 +171,7 @@ export function Contact() {
                 return (
                   <div
                     key={card.label}
-                    className="p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/90 hover:bg-slate-50 dark:hover:bg-[#10163C] hover:border-slate-300 dark:hover:border-violet-500/30 transition-all flex items-center justify-between gap-3 group shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
+                    className="p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/90 hover:bg-slate-50 dark:hover:bg-[#10163C] hover:border-slate-300 dark:hover:border-violet-500/30 transition-colors flex items-center justify-between gap-3 group shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#06081A] border border-slate-200 dark:border-white/10 flex items-center justify-center flex-shrink-0">
@@ -215,7 +215,7 @@ export function Contact() {
             </div>
 
             {/* Availability Box */}
-            <div className="p-6 rounded-2xl border border-emerald-300 dark:border-emerald-500/30 bg-emerald-50/70 dark:bg-[#071F18]/70 backdrop-blur-sm space-y-3 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
+            <div className="p-6 rounded-2xl border border-emerald-300 dark:border-emerald-500/30 bg-emerald-50/70 dark:bg-[#071F18]/70 space-y-3 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
               <div className="flex items-center gap-2">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -226,10 +226,10 @@ export function Contact() {
                 </span>
               </div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                Available for Summer 2026 Internships
+                Open to software engineering roles
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                Open to Software Engineering, Backend, Full-Stack, and AI/ML intern roles in India and globally (remote or on-site).
+                I'm especially interested in backend services, full-stack products and AI applications.
               </p>
             </div>
 
@@ -265,7 +265,7 @@ export function Contact() {
 
           {/* Right Column: Interactive Send Message Form */}
           <div className="lg:col-span-7">
-            <div className="p-7 sm:p-9 rounded-3xl border border-slate-200 dark:border-white/12 bg-white/90 dark:bg-[#0A0E29]/90 backdrop-blur-xl relative overflow-hidden shadow-md dark:shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+            <div className="p-7 sm:p-9 rounded-3xl border border-slate-200 dark:border-white/12 bg-white/90 dark:bg-[#0A0E29]/90 relative overflow-hidden shadow-md dark:shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
               <div className="space-y-2 mb-6">
                 <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
                   Send a Direct Message
@@ -326,7 +326,7 @@ export function Contact() {
                       required
                       value={formData.subject}
                       onChange={handleChange}
-                      placeholder="Summer 2026 Internship / Project Collaboration"
+                      placeholder="Software engineering role or project collaboration"
                       className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-[#06081A] text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-violet-500/80 focus:bg-white dark:focus:bg-[#090D28] dark:focus:ring-2 dark:focus:ring-violet-500/20 transition-all shadow-sm"
                     />
                   </div>

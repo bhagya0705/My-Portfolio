@@ -4,8 +4,35 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2.5px;
+  z-index: 50;
+  transform-origin: left;
+  background: linear-gradient(to right, #8b5cf6, #22d3ee, #6366f1);
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes scroll-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .skill-marquee { animation: skill-marquee 25s linear infinite; }
+}
+
+@keyframes skill-marquee {
+  to { transform: translateX(-50%); }
 }
 
 html.dark,

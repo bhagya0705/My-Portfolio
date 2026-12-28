@@ -13,24 +13,12 @@ import {
 } from "lucide-react";
 import { SiLeetcode } from "react-icons/si";
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence, useScroll, useSpring } from "motion/react";
+import { motion, AnimatePresence, useScroll } from "motion/react";
 import { AmbientBackground } from "./AmbientBackground";
 import { useTheme } from "../context/ThemeContext";
 import { NavbarModeToggle } from "./NavbarModeToggle";
 
-export function Layout() {
-  const { theme, toggleTheme } = useTheme();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001,
-  });
-
+function LocalTime() {
   const [timeStr, setTimeStr] = useState("");
 
   useEffect(() => {
@@ -51,11 +39,18 @@ export function Layout() {
     return () => clearInterval(interval);
   }, []);
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 25);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  return timeStr ? <div className="text-slate-500 dark:text-slate-400">Local Time: {timeStr}</div> : null;
+}
+
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  return <motion.div className="scroll-progress" style={{ scaleX: scrollYProgress }} />;
+}
+
+export function Layout() {
+  const { theme, toggleTheme } = useTheme();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -77,23 +72,19 @@ export function Layout() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#03040B] text-slate-800 dark:text-slate-100 relative selection:bg-violet-500/30 selection:text-white flex flex-col font-sans transition-colors duration-300">
-      {/* Top Animated Scroll Indicator */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-violet-500 via-cyan-400 to-indigo-500 origin-left z-50 shadow-[0_0_12px_rgba(139,92,246,0.6)]"
-        style={{ scaleX }}
-      />
+      {CSS.supports("animation-timeline: scroll()") ? (
+        <div className="scroll-progress" />
+      ) : (
+        <ScrollProgress />
+      )}
 
       {/* Global Ambient Canvas Background */}
       <AmbientBackground />
 
       {/* Floating Glass Navigation Header */}
-      <header className="fixed top-0 left-0 right-0 z-40 transition-all duration-500 px-4 sm:px-6 lg:px-8 pt-4">
+      <header className="fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 lg:px-8 pt-4">
         <nav
-          className={`max-w-6xl mx-auto rounded-2xl transition-all duration-300 border ${
-            scrolled
-              ? "bg-white/80 dark:bg-[#060817]/80 backdrop-blur-2xl border-slate-200/80 dark:border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.06)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.6)] py-2.5 px-4 sm:px-6"
-              : "bg-white/50 dark:bg-[#060817]/40 backdrop-blur-md border-slate-200/50 dark:border-white/[0.06] py-3 px-4 sm:px-6"
-          }`}
+          className="max-w-6xl mx-auto rounded-2xl border bg-white/95 dark:bg-[#060817]/95 border-slate-200/80 dark:border-white/10 shadow-lg py-2.5 px-4 sm:px-6"
         >
           <div className="flex justify-between items-center">
             {/* Brand Logo with interactive pulse */}
@@ -298,7 +289,7 @@ export function Layout() {
       </main>
 
       {/* Luxury Footer */}
-      <footer className="relative z-10 border-t border-slate-200 dark:border-white/[0.08] bg-white/80 dark:bg-[#020308]/90 backdrop-blur-xl mt-24 transition-colors duration-300">
+      <footer className="relative z-10 border-t border-slate-200 dark:border-white/[0.08] bg-white/80 dark:bg-[#020308]/90 mt-24 transition-colors duration-300">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
             <div className="md:col-span-2 space-y-4">
@@ -311,12 +302,12 @@ export function Layout() {
                 </span>
               </div>
               <p className="text-slate-600 dark:text-slate-400 text-sm max-w-md leading-relaxed">
-                Computer Science undergraduate at LNMIIT building full-stack applications,
-                RAG-powered intelligence, and real-time audio systems with modern web technologies.
+                Final-year Computer Science student at LNMIIT building full-stack applications,
+                search tools and real-time audio systems.
               </p>
               <div className="flex items-center gap-2 text-xs font-mono text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 px-3 py-1.5 rounded-full w-fit">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Open for Summer 2026 Internships & Software Roles</span>
+                <span>Open to software engineering roles</span>
               </div>
             </div>
 
@@ -371,7 +362,7 @@ export function Layout() {
                   target="_blank"
                   rel="noreferrer"
                   className="w-9 h-9 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-[#0A0E29] hover:bg-slate-200 dark:hover:bg-[#12183E] hover:border-yellow-500/40 text-slate-600 dark:text-slate-300 hover:text-yellow-600 dark:hover:text-yellow-400 flex items-center justify-center transition-all shadow-sm"
-                  title="LeetCode (600+ Solved)"
+                  title="LeetCode (700+ Solved)"
                 >
                   <SiLeetcode size={16} />
                 </a>
@@ -385,7 +376,7 @@ export function Layout() {
               </div>
               <div className="text-xs text-slate-500 dark:text-slate-400 space-y-1 font-mono">
                 <div>Jaipur, Rajasthan, India</div>
-                {timeStr && <div className="text-slate-500 dark:text-slate-400">Local Time: {timeStr}</div>}
+                <LocalTime />
               </div>
             </div>
           </div>

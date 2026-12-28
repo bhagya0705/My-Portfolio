@@ -1,3 +1,4 @@
+import { projects } from "../projects";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -18,41 +19,38 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { SiLeetcode } from "react-icons/si";
-import { motion, useMotionValue, useTransform } from "motion/react";
-import { useState, useEffect } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
+import { useState, useEffect, useRef } from "react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 
-function useTypingAnimation(texts: string[], speed = 70) {
-  const [charIndex, setCharIndex] = useState(0);
-  const [textIndex, setTextIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [displayText, setDisplayText] = useState("");
+const roles = ["Full-Stack Developer", "Backend Developer"];
+
+function TypedRole() {
+  const ref = useRef<HTMLSpanElement>(null);
+  const visible = useInView(ref);
+  const reducedMotion = useReducedMotion();
+  const [role, setRole] = useState(0);
+  const [length, setLength] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+  const text = roles[role];
 
   useEffect(() => {
-    const current = texts[textIndex];
-    let timeout: ReturnType<typeof setTimeout>;
-
-    if (!isDeleting && charIndex <= current.length) {
-      setDisplayText(current.slice(0, charIndex));
-      if (charIndex === current.length) {
-        timeout = setTimeout(() => setIsDeleting(true), 2400);
+    if (!visible || reducedMotion) return;
+    const complete = length === text.length;
+    const timer = setTimeout(() => {
+      if (deleting && length === 0) {
+        setRole((role + 1) % roles.length);
+        setDeleting(false);
+      } else if (!deleting && complete) {
+        setDeleting(true);
       } else {
-        timeout = setTimeout(() => setCharIndex((c) => c + 1), speed);
+        setLength(length + (deleting ? -1 : 1));
       }
-    } else if (isDeleting && charIndex >= 0) {
-      setDisplayText(current.slice(0, charIndex));
-      if (charIndex === 0) {
-        setIsDeleting(false);
-        setTextIndex((i) => (i + 1) % texts.length);
-      } else {
-        timeout = setTimeout(() => setCharIndex((c) => c - 1), speed / 2);
-      }
-    }
+    }, deleting ? 35 : complete ? 2400 : 70);
+    return () => clearTimeout(timer);
+  }, [visible, reducedMotion, role, text, length, deleting]);
 
-    return () => clearTimeout(timeout);
-  }, [charIndex, isDeleting, textIndex, texts, speed]);
-
-  return displayText;
+  return <span ref={ref}>{reducedMotion ? text : text.slice(0, length)}</span>;
 }
 
 const fadeUp = {
@@ -75,55 +73,19 @@ const marqueeSkills = [
   "RAG Pipelines",
   "Gemini API",
   "Redis",
-  "Firebase",
+  "Firebase Cloud Messaging",
   "SQLAlchemy",
   "Prisma",
-  "TailwindCSS",
+  "Tailwind CSS",
+  "React Flow",
   "Docker",
   "Kotlin",
 ];
 
-const featuredProjects = [
-  {
-    title: "Study Buddy",
-    subtitle: "AI Learning Platform",
-    id: "studyBuddy",
-    description:
-      "Full-stack platform that turns uploaded documents into summaries, flashcards, quizzes, and contextual Q&A using RAG, chunk-level embeddings, and pgvector similarity search.",
-    tags: ["React.js", "FastAPI", "PostgreSQL", "RAG", "pgvector", "Gemini API"],
-    category: "Full Stack / AI",
-    badgeColor: "text-violet-400 border-violet-500/30 bg-violet-500/10",
-    gradient: "from-violet-600/20 via-indigo-600/10 to-transparent",
-    accent: "text-violet-400",
-  },
-  {
-    title: "SafeEar",
-    subtitle: "Audio Surveillance AI",
-    id: "safeEar",
-    description:
-      "Intelligent child safety surveillance system processing audio in under 500ms with a three-stage Silero VAD, YAMNet, and ReDimNet2 pipeline, delivering GPS alerts in under 2 seconds.",
-    tags: ["Python", "FastAPI", "Kotlin", "Silero VAD", "Redis", "Firebase"],
-    category: "AI/ML Systems",
-    badgeColor: "text-cyan-400 border-cyan-500/30 bg-cyan-500/10",
-    gradient: "from-cyan-600/20 via-blue-600/10 to-transparent",
-    accent: "text-cyan-400",
-  },
-  {
-    title: "SensAI",
-    subtitle: "AI Career Coach",
-    id: "sensAI",
-    description:
-      "End-to-end AI career suite featuring resume builder, cover letter generator, and dynamic interview quizzes powered by Gemini AI and Inngest background job orchestration.",
-    tags: ["Next.js", "Neon", "Prisma", "Inngest", "Gemini AI", "TailwindCSS"],
-    category: "AI Web Platform",
-    badgeColor: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
-    gradient: "from-emerald-600/20 via-teal-600/10 to-transparent",
-    accent: "text-emerald-400",
-  },
-];
+const featuredProjects = projects.filter((project) => project.id !== "sensAI");
 
 const stats = [
-  { value: "600+", label: "LeetCode Problems", sub: "Data Structures & Algorithms" },
+  { value: "700+", label: "LeetCode Problems", sub: "Contest rating 1734" },
   { value: "7.98", label: "B.Tech CGPA", sub: "LNMIIT Jaipur, CSE" },
   { value: "<500ms", label: "Audio Inference", sub: "Mobile CPU Latency (SafeEar)" },
   { value: "95%", label: "Detection Accuracy", sub: "Voice Recognition Pipeline" },
@@ -148,17 +110,12 @@ const domains = [
     icon: Code2,
     title: "Algorithms & Problem Solving",
     description:
-      "Deep algorithmic foundation with 600+ solved LeetCode challenges, solid object-oriented design, operating systems, and complexity analysis.",
+      "Deep algorithmic foundation with 700+ solved LeetCode challenges and a contest rating of 1734, solid object-oriented design, operating systems, and complexity analysis.",
     gradient: "from-pink-500 to-rose-600",
   },
 ];
 
 export function Hero() {
-  const typedRole = useTypingAnimation([
-    "Full-Stack Web Architect",
-    "AI & RAG Systems Developer",
-  ]);
-
   const [activeConsoleTab, setActiveConsoleTab] = useState<"profile" | "skills" | "architecture">("profile");
 
   return (
@@ -195,9 +152,9 @@ export function Hero() {
                 </h1>
                 <div className="mt-3 flex items-center gap-2 text-xl sm:text-2xl lg:text-3xl font-medium text-slate-700 dark:text-slate-300 h-10">
                   <span className="bg-gradient-to-r from-cyan-600 to-violet-600 dark:from-cyan-400 dark:to-violet-400 bg-clip-text text-transparent font-semibold">
-                    {typedRole}
+                    <TypedRole />
                   </span>
-                  <span className="w-1 h-6 bg-cyan-500 dark:bg-cyan-400 animate-pulse rounded-full" />
+                  <span className="w-1 h-6 bg-cyan-500 dark:bg-cyan-400 motion-safe:animate-pulse rounded-full" />
                 </div>
               </motion.div>
 
@@ -209,13 +166,13 @@ export function Hero() {
                 custom={2}
                 className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl font-normal"
               >
-                Computer Science undergraduate at{" "}
+                Final-year Computer Science student at{" "}
                 <span className="text-slate-900 dark:text-white font-medium border-b border-violet-500/40">LNMIIT, Jaipur</span>.
-                I build production-grade web applications and AI-driven systems using{" "}
-                <span className="text-cyan-700 dark:text-cyan-300 font-semibold">React</span>,{" "}
+                I build full-stack applications and low-latency APIs with{" "}
+                <span className="text-cyan-700 dark:text-cyan-300 font-semibold">Next.js</span>,{" "}
                 <span className="text-violet-700 dark:text-violet-300 font-semibold">FastAPI</span>,{" "}
-                <span className="text-emerald-700 dark:text-emerald-300 font-semibold">PostgreSQL</span>, and{" "}
-                <span className="text-pink-700 dark:text-pink-300 font-semibold">RAG</span> with a laser focus on clean architecture, latency, and real-world impact.
+                <span className="text-emerald-700 dark:text-emerald-300 font-semibold">PostgreSQL</span> and{" "}
+                <span className="text-pink-700 dark:text-pink-300 font-semibold">TypeScript</span>. My projects use vector search to answer questions about code and course notes.
               </motion.p>
 
               {/* CTAs */}
@@ -287,7 +244,7 @@ export function Hero() {
                   target="_blank"
                   rel="noreferrer"
                   className="p-2 rounded-lg bg-slate-100 dark:bg-[#0A0E29] border border-slate-200 dark:border-white/10 hover:border-yellow-500/50 hover:bg-yellow-50 dark:hover:bg-yellow-950/40 text-slate-600 dark:text-slate-300 hover:text-yellow-600 dark:hover:text-yellow-400 transition-all shadow-sm"
-                  title="LeetCode (600+ Solved)"
+                  title="LeetCode (700+ Solved)"
                 >
                   <SiLeetcode size={17} />
                 </a>
@@ -316,7 +273,7 @@ export function Hero() {
                 <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-violet-600/30 via-indigo-600/20 to-cyan-500/30 blur-2xl opacity-75 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
                 <div className="relative rounded-3xl p-[1px] bg-gradient-to-b from-slate-200 via-violet-500/25 to-cyan-500/20 dark:from-white/20 dark:via-violet-500/30 dark:to-cyan-500/25 shadow-xl dark:shadow-[0_20px_50px_rgba(0,0,0,0.7)]">
-                  <div className="rounded-[23px] bg-white dark:bg-[#0A0E29] backdrop-blur-2xl p-4 sm:p-5 overflow-hidden space-y-4 border border-slate-100 dark:border-white/10 shadow-lg">
+                  <div className="rounded-[23px] bg-white dark:bg-[#0A0E29] p-4 sm:p-5 overflow-hidden space-y-4 border border-slate-100 dark:border-white/10 shadow-lg">
                     
                     {/* The Profile Image Showcase */}
                     <div className="relative rounded-2xl overflow-hidden aspect-square w-full bg-slate-900 border border-slate-200 dark:border-white/15 group/img shadow-md">
@@ -344,7 +301,7 @@ export function Hero() {
                         title="View LeetCode Profile"
                       >
                         <SiLeetcode className="text-yellow-400 text-xs" />
-                        <span>600+ Solved</span>
+                        <span>700+ Solved</span>
                       </a>
 
                       {/* Bottom Overlay over photo */}
@@ -408,7 +365,7 @@ export function Hero() {
                           <div className="space-y-1.5 text-[11px] leading-relaxed">
                             <div className="flex items-center justify-between text-slate-700 dark:text-slate-300">
                               <span className="text-violet-600 dark:text-violet-400 font-semibold">Specialization:</span>
-                              <span className="font-medium">Full-Stack & AI Systems</span>
+                              <span className="font-medium">Full-Stack & Backend</span>
                             </div>
                             <div className="flex items-center justify-between text-slate-700 dark:text-slate-300">
                               <span className="text-cyan-600 dark:text-cyan-400 font-semibold">Campus Leadership:</span>
@@ -425,7 +382,7 @@ export function Hero() {
                           <div className="space-y-1.5 text-[11px] leading-relaxed">
                             <div className="text-slate-700 dark:text-slate-300">
                               <span className="text-violet-600 dark:text-violet-400 font-semibold">Core: </span>
-                              <span>React.js, FastAPI, PostgreSQL, RAG</span>
+                              <span>Next.js, FastAPI, PostgreSQL, RAG</span>
                             </div>
                             <div className="text-slate-700 dark:text-slate-300">
                               <span className="text-cyan-600 dark:text-cyan-400 font-semibold">Data: </span>
@@ -450,7 +407,7 @@ export function Hero() {
                             </div>
                             <div className="p-2 rounded-lg bg-white dark:bg-[#090D26] border border-slate-200 dark:border-white/10">
                               <div className="text-slate-500 dark:text-slate-400 text-[10px]">Algorithms</div>
-                              <div className="text-amber-600 dark:text-amber-400 font-bold text-xs mt-0.5">600+ Solved</div>
+                              <div className="text-amber-600 dark:text-amber-400 font-bold text-xs mt-0.5">700+ Solved</div>
                             </div>
                           </div>
                         )}
@@ -467,15 +424,11 @@ export function Hero() {
       </section>
 
       {/* ================= MARQUEE TICKER ================= */}
-      <div className="py-6 border-y border-slate-200 dark:border-white/10 bg-slate-100/70 dark:bg-[#06081C]/70 backdrop-blur-md overflow-hidden relative transition-colors">
+      <div className="py-6 border-y border-slate-200 dark:border-white/10 bg-slate-100/70 dark:bg-[#06081C]/70 overflow-hidden relative transition-colors">
         <div className="absolute left-0 inset-y-0 w-24 bg-gradient-to-r from-[#F8FAFC] dark:from-[#03040B] to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 inset-y-0 w-24 bg-gradient-to-l from-[#F8FAFC] dark:from-[#03040B] to-transparent z-10 pointer-events-none" />
         
-        <motion.div
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{ duration: 25, ease: "linear", repeat: Infinity }}
-          className="flex whitespace-nowrap gap-6 items-center w-max"
-        >
+        <div className="skill-marquee flex whitespace-nowrap gap-6 pr-6 items-center w-max">
           {[...marqueeSkills, ...marqueeSkills].map((skill, index) => (
             <div
               key={`${skill}-${index}`}
@@ -485,7 +438,7 @@ export function Hero() {
               <span>{skill}</span>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
 
       {/* ================= STATS SECTION ================= */}
@@ -497,10 +450,10 @@ export function Hero() {
                 key={stat.label}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
+                viewport={{ once: true, margin: "0px 0px 160px 0px" }}
+                transition={{ duration: 0.32, delay: i * 0.04 }}
                 whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className="group relative p-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/85 hover:bg-slate-50 dark:hover:bg-[#10163C] hover:border-slate-300 dark:hover:border-violet-500/40 transition-all overflow-hidden shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
+                className="group relative p-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/85 hover:bg-slate-50 dark:hover:bg-[#10163C] hover:border-slate-300 dark:hover:border-violet-500/40 transition-colors overflow-hidden shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
               >
                 <div className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-violet-600 via-indigo-600 to-cyan-500 dark:from-violet-400 dark:via-indigo-300 dark:to-cyan-400 bg-clip-text text-transparent tracking-tight">
                   {stat.value}
@@ -532,7 +485,7 @@ export function Hero() {
                 </span>
               </h2>
               <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base mt-2 max-w-xl">
-                Production-grade applications addressing real-world challenges through AI, RAG, and high-performance backends.
+                Explore how I built a code search tool, a child safety app and a study assistant.
               </p>
             </div>
 
@@ -551,10 +504,10 @@ export function Hero() {
                 key={p.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.12 }}
+                viewport={{ once: true, margin: "0px 0px 160px 0px" }}
+                transition={{ duration: 0.32, delay: idx * 0.04 }}
                 whileHover={{ y: -8, transition: { duration: 0.25 } }}
-                className="group relative rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/90 hover:bg-slate-50 dark:hover:bg-[#10163C] hover:border-slate-300 dark:hover:border-white/20 transition-all p-6 flex flex-col justify-between overflow-hidden shadow-sm dark:shadow-[0_16px_40px_rgba(0,0,0,0.5)]"
+                className="group relative rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/90 hover:bg-slate-50 dark:hover:bg-[#10163C] hover:border-slate-300 dark:hover:border-white/20 transition-colors p-6 flex flex-col justify-between overflow-hidden shadow-sm dark:shadow-[0_16px_40px_rgba(0,0,0,0.5)]"
               >
                 {/* Subtle Hover Gradient Glow */}
                 <div
@@ -563,7 +516,7 @@ export function Hero() {
 
                 <div className="relative z-10 space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className={`text-[11px] font-mono px-2.5 py-1 rounded-full border ${p.badgeColor}`}>
+                    <span className={`text-[11px] font-mono px-2.5 py-1 rounded-full border text-violet-400 border-violet-500/30 bg-violet-500/10`}>
                       {p.category}
                     </span>
                     <Link
@@ -585,11 +538,11 @@ export function Hero() {
                   </div>
 
                   <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed">
-                    {p.description}
+                    {p.summary}
                   </p>
 
                   <div className="flex flex-wrap gap-1.5 pt-2">
-                    {p.tags.map((tag) => (
+                    {p.tags.slice(0, 6).map((tag) => (
                       <span
                         key={tag}
                         className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-[#06081A] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300"
@@ -603,7 +556,7 @@ export function Hero() {
                 <div className="relative z-10 pt-6 mt-4 border-t border-slate-200 dark:border-white/10 flex items-center justify-between">
                   <Link
                     to={`/projects#${p.id}`}
-                    className={`text-xs font-semibold ${p.accent} inline-flex items-center gap-1 group-hover:underline`}
+                    className={`text-xs font-semibold text-violet-400 inline-flex items-center gap-1 group-hover:underline`}
                   >
                     <span>View Architecture</span>
                     <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
@@ -616,7 +569,7 @@ export function Hero() {
       </section>
 
       {/* ================= DOMAINS OF EXPERTISE ================= */}
-      <section className="py-20 relative border-t border-slate-200 dark:border-white/10 bg-slate-100/50 dark:bg-[#050718]/60 backdrop-blur-sm transition-colors">
+      <section className="py-20 relative border-t border-slate-200 dark:border-white/10 bg-slate-100/50 dark:bg-[#050718]/60 transition-colors">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <div className="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-semibold mb-2">
@@ -638,10 +591,10 @@ export function Hero() {
                   key={dom.title}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  viewport={{ once: true, margin: "0px 0px 160px 0px" }}
+                  transition={{ duration: 0.32, delay: index * 0.04 }}
                   whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                  className="p-8 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/85 hover:bg-slate-50 dark:hover:bg-[#10163C] hover:border-slate-300 dark:hover:border-cyan-500/30 transition-all space-y-4 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
+                  className="p-8 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/85 hover:bg-slate-50 dark:hover:bg-[#10163C] hover:border-slate-300 dark:hover:border-cyan-500/30 transition-colors space-y-4 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
                 >
                   <div
                     className={`w-12 h-12 rounded-xl bg-gradient-to-tr ${dom.gradient} flex items-center justify-center text-white shadow-lg`}
@@ -667,9 +620,9 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="p-10 sm:p-14 rounded-3xl border border-slate-200 dark:border-white/15 bg-white/90 dark:bg-gradient-to-b dark:from-[#0E1438]/95 dark:to-[#080B22]/95 backdrop-blur-xl relative overflow-hidden shadow-xl dark:shadow-[0_24px_70px_rgba(0,0,0,0.7)]"
+            viewport={{ once: true, margin: "0px 0px 160px 0px" }}
+            transition={{ duration: 0.35 }}
+            className="p-10 sm:p-14 rounded-3xl border border-slate-200 dark:border-white/15 bg-white/90 dark:bg-gradient-to-b dark:from-[#0E1438]/95 dark:to-[#080B22]/95 relative overflow-hidden shadow-xl dark:shadow-[0_24px_70px_rgba(0,0,0,0.7)]"
           >
             <div className="absolute -top-24 -left-24 w-60 h-60 bg-violet-600/20 dark:bg-violet-600/30 rounded-full blur-[80px]" />
             <div className="absolute -bottom-24 -right-24 w-60 h-60 bg-cyan-600/20 dark:bg-cyan-600/30 rounded-full blur-[80px]" />
@@ -682,7 +635,7 @@ export function Hero() {
                 Have a project or opportunity in mind?
               </h2>
               <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-                I am actively seeking software engineering internships and developer roles for Summer 2026. Let's discuss how I can contribute to your team.
+                I'm looking for full-stack and backend engineering roles. Let's talk about what your team is building.
               </p>
               <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
                 <Link

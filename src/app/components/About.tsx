@@ -24,7 +24,7 @@ const fadeUp = {
   visible: (i = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+    transition: { delay: i * 0.04, duration: 0.32, ease: [0.16, 1, 0.3, 1] },
   }),
 };
 
@@ -34,7 +34,7 @@ const skillCategories = [
     icon: Code2,
     gradient: "from-amber-500 to-orange-500",
     color: "text-amber-400",
-    skills: ["Python", "C/C++", "Java", "JavaScript", "TypeScript"],
+    skills: ["Python", "C/C++", "Java", "JavaScript", "TypeScript", "SQL"],
   },
   {
     category: "AI & Backend",
@@ -42,7 +42,11 @@ const skillCategories = [
     gradient: "from-violet-500 to-indigo-500",
     color: "text-violet-400",
     skills: [
-      "RAG Architecture",
+      "RAG",
+      "BM25",
+      "Semantic Search",
+      "Speaker Embeddings",
+      "NetworkX",
       "Gemini API",
       "FastAPI",
       "REST APIs",
@@ -50,7 +54,7 @@ const skillCategories = [
       "pgvector",
       "Prisma",
       "Redis",
-      "Firebase",
+      "Firebase Cloud Messaging",
       "SQLAlchemy",
       "JWT",
       "Inngest",
@@ -64,7 +68,8 @@ const skillCategories = [
     skills: [
       "React.js",
       "Next.js",
-      "TailwindCSS",
+      "Tailwind CSS",
+      "React Flow",
       "Shadcn UI",
       "Node.js",
       "Express.js",
@@ -76,7 +81,7 @@ const skillCategories = [
     icon: BookOpen,
     gradient: "from-emerald-500 to-teal-500",
     color: "text-emerald-400",
-    skills: ["PostgreSQL", "pgvector", "MongoDB", "MySQL", "Redis", "Git", "GitHub"],
+    skills: ["PostgreSQL (Neon)", "pgvector", "MongoDB", "MySQL", "Redis", "Git", "GitHub"],
   },
   {
     category: "CS Fundamentals",
@@ -128,7 +133,7 @@ const experiences = [
     badge: "Responsibility",
     badgeColor: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
     highlights: [
-      "Liaised between student body and administration to address residential welfare, campus facilities, and operational improvements through stakeholder coordination.",
+      "Represent students on the hostel affairs committee and help resolve concerns about facilities and mess services.",
     ],
   },
 ];
@@ -154,8 +159,8 @@ const educationList = [
 
 const achievements = [
   {
-    title: "600+ LeetCode Problems Solved",
-    detail: "Consistently practicing algorithmic problem solving across dynamic programming, graphs, trees, and system design.",
+    title: "700+ LeetCode Problems Solved",
+    detail: "Reached a LeetCode contest rating of 1734.",
     icon: SiLeetcode,
     year: "Active",
     color: "text-yellow-400",
@@ -222,17 +227,17 @@ export function About() {
                 className="space-y-4 text-slate-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed font-normal"
               >
                 <p>
-                  I'm a Computer Science undergraduate at{" "}
+                  I'm a final-year Computer Science student at{" "}
                   <span className="text-slate-900 dark:text-white font-medium border-b border-violet-400/40">
                     The LNM Institute of Information Technology, Jaipur
                   </span>{" "}
                   (2023–2027) with hands-on experience developing full-stack web applications and AI-driven systems.
                 </p>
                 <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
-                  My work centers on practical software engineering: leveraging Retrieval-Augmented Generation (RAG) with vector embeddings (pgvector), building asynchronous REST services with FastAPI, and optimizing real-time audio machine learning pipelines under 500 ms latency constraints.
+                  I build full-stack applications with Next.js, TypeScript, FastAPI and PostgreSQL. For CodeAtlas, I combined keyword and vector search to find Python functions by name or behavior. For SafeEar, I built an audio pipeline that runs in under 500 ms on a phone.
                 </p>
                 <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
-                  When not writing backend services or frontends, I solve complex data structure challenges on LeetCode (where I have solved 600+ problems), lead development initiatives at ACM LNMIIT, and collaborate on high-impact projects.
+                  As Web Development Lead at ACM LNMIIT, I mentor students as they build web applications. I've also solved 700+ LeetCode problems and reached a contest rating of 1734.
                 </p>
               </motion.div>
 
@@ -257,7 +262,7 @@ export function About() {
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all shadow-sm"
                 >
                   <SiLeetcode className="text-yellow-500" />
-                  <span>LeetCode Profile (600+)</span>
+                  <span>LeetCode Profile (700+)</span>
                   <ExternalLink size={12} className="text-slate-400" />
                 </a>
                 <a
@@ -279,7 +284,7 @@ export function About() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="lg:col-span-4"
             >
-              <div className="p-6 rounded-3xl border border-slate-200 dark:border-white/12 bg-white/90 dark:bg-[#0A0E29]/90 backdrop-blur-xl space-y-6 shadow-md dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
+              <div className="p-6 rounded-3xl border border-slate-200 dark:border-white/12 bg-white/90 dark:bg-[#0A0E29]/90 space-y-6 shadow-md dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
                 <div className="flex items-center gap-3.5 pb-4 border-b border-slate-200 dark:border-white/10">
                   <img
                     src="/profile.png"
@@ -307,7 +312,7 @@ export function About() {
                   </div>
                   <div className="flex justify-between py-1 border-b border-slate-200 dark:border-white/10">
                     <span className="text-slate-500 dark:text-slate-400">LeetCode</span>
-                    <span className="text-amber-600 dark:text-amber-400 font-bold">600+ Solved</span>
+                    <span className="text-amber-600 dark:text-amber-400 font-bold">700+ Solved</span>
                   </div>
                   <div className="flex justify-between py-1 border-b border-slate-200 dark:border-white/10">
                     <span className="text-slate-500 dark:text-slate-400">Class XII</span>
@@ -339,7 +344,7 @@ export function About() {
       </section>
 
       {/* Experience & Leadership Timeline */}
-      <section className="py-16 border-t border-slate-200 dark:border-white/10 bg-slate-100/50 dark:bg-[#050718]/60 backdrop-blur-sm transition-colors">
+      <section className="py-16 border-t border-slate-200 dark:border-white/10 bg-slate-100/50 dark:bg-[#050718]/60 transition-colors">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
             <div className="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-semibold mb-2">
@@ -359,8 +364,8 @@ export function About() {
                 key={exp.role}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                viewport={{ once: true, margin: "0px 0px 160px 0px" }}
+                transition={{ duration: 0.32, delay: idx * 0.04 }}
                 className="relative md:pl-20 group"
               >
                 {/* Node marker on desktop */}
@@ -368,7 +373,7 @@ export function About() {
                   <div className="w-1.5 h-1.5 rounded-full bg-violet-500 dark:bg-violet-400" />
                 </div>
 
-                <div className="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/90 hover:bg-slate-50 dark:hover:bg-[#10163C] hover:border-slate-300 dark:hover:border-violet-500/30 transition-all space-y-4 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
+                <div className="p-6 sm:p-8 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/90 hover:bg-slate-50 dark:hover:bg-[#10163C] hover:border-slate-300 dark:hover:border-violet-500/30 transition-colors space-y-4 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2.5">
@@ -428,9 +433,9 @@ export function About() {
                   variants={fadeUp}
                   initial="hidden"
                   whileInView="visible"
-                  viewport={{ once: true }}
+                  viewport={{ once: true, margin: "0px 0px 160px 0px" }}
                   custom={idx}
-                  className="p-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/90 hover:bg-slate-50 dark:hover:bg-[#10163C] hover:border-slate-300 dark:hover:border-cyan-500/30 transition-all space-y-4 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
+                  className="p-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/90 hover:bg-slate-50 dark:hover:bg-[#10163C] hover:border-slate-300 dark:hover:border-cyan-500/30 transition-colors space-y-4 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
                 >
                   <div className="flex items-center gap-3">
                     <div
@@ -459,7 +464,7 @@ export function About() {
       </section>
 
       {/* Education & Achievements Split */}
-      <section className="py-16 border-t border-slate-200 dark:border-white/10 bg-slate-100/50 dark:bg-[#050718]/60 backdrop-blur-sm transition-colors">
+      <section className="py-16 border-t border-slate-200 dark:border-white/10 bg-slate-100/50 dark:bg-[#050718]/60 transition-colors">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             
@@ -478,7 +483,7 @@ export function About() {
                 {educationList.map((edu) => (
                   <div
                     key={edu.degree}
-                    className="p-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/90 space-y-2 hover:border-slate-300 dark:hover:border-violet-500/30 transition-all shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
+                    className="p-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/90 space-y-2 hover:border-slate-300 dark:hover:border-violet-500/30 transition-colors shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-mono text-slate-500 dark:text-slate-400">{edu.period}</span>

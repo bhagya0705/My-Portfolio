@@ -111,6 +111,7 @@ export function TerminalView() {
                 "resume",
                 "contact",
                 "tree",
+                "cat codeatlas",
                 "cat study-buddy",
                 "cat safeear",
                 "sudo hire-me",
@@ -580,7 +581,7 @@ export function TerminalView() {
             <span className="hidden sm:inline">•</span>
             <span className="hidden sm:inline">UTF-8</span>
             <span className="hidden sm:inline">•</span>
-            <span className="hidden sm:inline">600+ LeetCode</span>
+            <span className="hidden sm:inline">700+ LeetCode</span>
           </div>
 
           <div className="flex items-center gap-4">

@@ -1,49 +1,72 @@
+import { projects } from "../projects";
 import { VFSDirectory, VFSFile, VFSNode } from "./types";
+
+function projectFile(project: typeof projects[number]): VFSFile {
+  const content = [
+    `# ${project.title} - ${project.subtitle}`,
+    project.period,
+    project.githubUrl,
+    ...(project.liveUrl ? [project.liveUrl] : []),
+    "",
+    project.summary,
+    "",
+    ...project.architectureDetails.map(detail => `- ${detail}`),
+    "",
+    project.tags.join(", "),
+  ].join("\n");
+
+  return {
+    type: "file",
+    name: `${project.command}.md`,
+    permissions: "-rw-r--r--",
+    size: new TextEncoder().encode(content).length,
+    updatedAt: "2026-12-28 21:17",
+    category: project.category,
+    content,
+  };
+}
 
 export const INITIAL_VFS: VFSDirectory = {
   type: "dir",
   name: "/",
   permissions: "drwxr-xr-x",
-  updatedAt: "2026-11-10 10:00",
+  updatedAt: "2026-12-28 21:17",
   children: {
     home: {
       type: "dir",
       name: "home",
       permissions: "drwxr-xr-x",
-      updatedAt: "2026-11-10 10:00",
+      updatedAt: "2026-12-28 21:17",
       children: {
         bhagya: {
           type: "dir",
           name: "bhagya",
           permissions: "drwxr-xr-x",
-          updatedAt: "2026-11-10 10:00",
+          updatedAt: "2026-12-28 21:17",
           children: {
             "about.txt": {
               type: "file",
               name: "about.txt",
               permissions: "-rw-r--r--",
               size: 1420,
-              updatedAt: "2026-11-10 10:00",
+              updatedAt: "2026-12-28 21:17",
               content: `================================================================================
 NAME:        Bhagya Dhingra
-ROLE:        Full-Stack Web Architect & AI Systems Engineer
+ROLE:        Full-Stack & Backend Developer
 COLLEGE:     The LNM Institute of Information Technology (LNMIIT), Jaipur
 DEGREE:      B.Tech. in Computer Science and Engineering (2023 – 2027)
 CGPA:        7.98 / 10.0
 LOCATION:    Jaipur, Rajasthan, India
-STATUS:      Open for Summer 2026 Internships & Software Roles
+STATUS:      Open to software engineering roles
 ================================================================================
 
 SUMMARY:
-Computer Science undergraduate with a passion for designing production-grade
-web applications and low-latency AI-driven systems. Hands-on experience with
-Retrieval-Augmented Generation (RAG) using pgvector and Gemini API, high-
-throughput asynchronous backend microservices with FastAPI, and optimized audio
-machine learning pipelines with Silero VAD, YAMNet, and ReDimNet2.
+Final-year Computer Science student at LNMIIT building full-stack applications
+and low-latency backend services with Next.js, TypeScript, FastAPI and PostgreSQL.
+My projects use RAG, vector search and real-time audio processing.
 
 LEETCODE PROFILE:
-Solved 600+ problems across Dynamic Programming, Graphs, Trees, and Complex
-System Design. Focus on optimal algorithmic runtime and space complexity.
+700+ problems solved, contest rating 1734.
 
 EXPERIENCE:
 - Application Operations & Sustenance Intern @ Maruti Suzuki India Limited (May-June 2026)
@@ -57,7 +80,7 @@ EXPERIENCE:
               name: "skills.json",
               permissions: "-rw-r--r--",
               size: 1880,
-              updatedAt: "2026-11-10 10:00",
+              updatedAt: "2026-12-28 21:17",
               content: `{
   "languages": [
     "Python",
@@ -71,14 +94,15 @@ EXPERIENCE:
     "CSS3"
   ],
   "ai_and_backend": {
-    "architectures": ["RAG (Retrieval-Augmented Generation)", "Vector Embeddings", "Microservices"],
+    "architectures": ["RAG (Retrieval-Augmented Generation)", "BM25", "Semantic Search", "Speaker Embeddings", "NetworkX", "Microservices"],
     "frameworks": ["FastAPI", "Node.js", "Express.js", "Next.js API Routes"],
     "llm_tools": ["Gemini API", "pgvector", "Inngest Queue"],
-    "databases": ["PostgreSQL", "Neon Serverless", "Redis", "Firebase", "MongoDB"],
+    "databases": ["PostgreSQL", "Neon Serverless", "MySQL", "Redis", "Firebase Cloud Messaging", "MongoDB"],
     "orm_and_auth": ["SQLAlchemy", "Prisma", "JWT", "Bcrypt"]
   },
   "frontend": [
-    "React.js (v18)",
+    "React.js",
+    "React Flow",
     "Next.js",
     "Tailwind CSS (v4)",
     "TypeScript",
@@ -86,6 +110,7 @@ EXPERIENCE:
     "Shadcn UI",
     "Vite"
   ],
+  "tools": ["Git", "GitHub", "Firebase Cloud Messaging"],
   "audio_ml_systems": [
     "Silero VAD",
     "YAMNet Audio Classifier",
@@ -94,7 +119,7 @@ EXPERIENCE:
     "Sub-500ms Mobile CPU Inference"
   ],
   "cs_fundamentals": [
-    "Data Structures & Algorithms (600+ LeetCode Solved)",
+    "Data Structures & Algorithms (700+ LeetCode Solved)",
     "Object-Oriented Design (OOD)",
     "Operating Systems",
     "Database Management Systems (DBMS)",
@@ -109,7 +134,7 @@ EXPERIENCE:
               name: "experience.md",
               permissions: "-rw-r--r--",
               size: 2100,
-              updatedAt: "2026-11-10 10:00",
+              updatedAt: "2026-12-28 21:17",
               content: `# PROFESSIONAL EXPERIENCE & LEADERSHIP
 
 ## 1. Maruti Suzuki India Limited
@@ -134,7 +159,7 @@ EXPERIENCE:
 **Role:** General Body Member
 **Location:** Jaipur, Rajasthan, India
 **Duration:** 2024 – Present
-- Liaised between student body and administration to address residential welfare, campus facilities, and operational improvements through stakeholder coordination.
+- Represent students on the hostel affairs committee and help resolve concerns about facilities and mess services.
 `,
             },
 
@@ -143,7 +168,7 @@ EXPERIENCE:
               name: "education.txt",
               permissions: "-rw-r--r--",
               size: 980,
-              updatedAt: "2026-11-10 10:00",
+              updatedAt: "2026-12-28 21:17",
               content: `================================================================================
 ACADEMIC BACKGROUND
 ================================================================================
@@ -153,7 +178,7 @@ ACADEMIC BACKGROUND
    Location:    Jaipur, Rajasthan, India
    Batch:       August 2023 – May 2027 (Expected)
    Score:       7.98 / 10.0 CGPA
-   Status:      Active, 3rd Year
+   Status:      Final year
 
 2. Senior Secondary (Class XII) - Science & Mathematics
    Board:       CBSE (Central Board of Secondary Education)
@@ -170,12 +195,12 @@ ACADEMIC BACKGROUND
               name: "achievements.txt",
               permissions: "-rw-r--r--",
               size: 1100,
-              updatedAt: "2026-11-10 10:00",
+              updatedAt: "2026-12-28 21:17",
               content: `================================================================================
 HONORS, RECOGNITIONS & COMPETITIVE MILESTONES
 ================================================================================
 
-[+] 600+ LeetCode Problems Solved
+[+] 700+ LeetCode Problems Solved (contest rating 1734)
     Consistently practicing data structures, dynamic programming, graphs,
     segment trees, and system design patterns.
     Profile: https://leetcode.com/u/bhagya_0705
@@ -197,7 +222,7 @@ HONORS, RECOGNITIONS & COMPETITIVE MILESTONES
               name: "contact.txt",
               permissions: "-rw-r--r--",
               size: 850,
-              updatedAt: "2026-11-10 10:00",
+              updatedAt: "2026-12-28 21:17",
               content: `================================================================================
 COMMUNICATION CHANNELS & PROFILES
 ================================================================================
@@ -208,10 +233,7 @@ COMMUNICATION CHANNELS & PROFILES
 * LinkedIn:    https://www.linkedin.com/in/bhagya-dhingra-27b899204/
 * GitHub:      https://github.com/bhagya0705
 * LeetCode:    https://leetcode.com/u/bhagya_0705
-* Portfolio:   https://bhagyadhingra.dev (or GUI mode via navbar)
-
-* Current Status: Available for Summer 2026 Internships (Software Engineering,
-  Full-Stack, Backend, AI Systems).
+* Portfolio:   https://bhagyadhingra.vercel.app/
 `,
             },
 
@@ -219,11 +241,11 @@ COMMUNICATION CHANNELS & PROFILES
               type: "file",
               name: "resume.pdf",
               permissions: "-rwxr-xr-x",
-              size: 48920,
-              updatedAt: "2026-11-10 10:00",
+              size: 421601,
+              updatedAt: "2026-12-28 21:17",
               downloadUrl: "/Bhagya_Resume.pdf",
               isExecutable: true,
-              content: `Binary PDF Document: Bhagya_Resume.pdf [PDF-1.7, 48 KB]
+              content: `Binary PDF Document: Bhagya_Resume.pdf (421,601 bytes)
 Run 'resume' command or download directly from /Bhagya_Resume.pdf.
 `,
             },
@@ -232,119 +254,15 @@ Run 'resume' command or download directly from /Bhagya_Resume.pdf.
               type: "dir",
               name: "projects",
               permissions: "drwxr-xr-x",
-              updatedAt: "2026-11-10 10:00",
+              updatedAt: "2026-12-28 21:17",
               children: {
-                "study-buddy.md": {
-                  type: "file",
-                  name: "study-buddy.md",
-                  permissions: "-rw-r--r--",
-                  size: 2450,
-                  updatedAt: "2026-11-10 10:00",
-                  category: "Full Stack / AI",
-                  content: `# STUDY BUDDY — AI-Powered Learning Platform with RAG
-
-**Category:** Full Stack / AI Systems
-**Period:**   June 2026 – July 2026
-**Repo:**     https://github.com/bhagya0705
-
-## ARCHITECTURAL OVERVIEW
-Study Buddy is a full-stack educational system that ingests user study materials
-(PDFs, lecture notes, textbook chapters) and generates grounded summaries, flashcards,
-practice quizzes, and real-time contextual Q&A with zero hallucination.
-
-## KEY ENGINEERING HIGHLIGHTS
-- Grounded Google Gemini API responses directly in uploaded documents using chunk-level
-  vector embeddings and pgvector cosine similarity search.
-- Engineered persistent chat history and client-side document caching for instantaneous query responses.
-- Implemented secure JWT-based multi-user authorization ensuring strict tenant document isolation.
-- Built with high-throughput FastAPI asynchronous endpoints and SQLAlchemy ORM on PostgreSQL.
-
-## DATA PIPELINE
-[PDF Upload] -> [Text Chunking (500 tokens)] -> [pgvector Index] -> [RAG Grounding + Gemini] -> [Flashcards & Contextual Q&A]
-
-## TECH STACK
-React.js, FastAPI, PostgreSQL, pgvector, SQLAlchemy, JWT, Gemini API, TailwindCSS
-`,
-                },
-
-                "safeear.md": {
-                  type: "file",
-                  name: "safeear.md",
-                  permissions: "-rw-r--r--",
-                  size: 2890,
-                  updatedAt: "2026-11-10 10:00",
-                  category: "AI/ML Systems",
-                  content: `# SAFEEAR — Intelligent Child Safety Surveillance System
-
-**Category:** AI / ML Systems & Real-time Telemetry
-**Period:**   January 2026 – April 2026
-**Repo:**     https://github.com/bhagya0705/SafeEar
-
-## ARCHITECTURAL OVERVIEW
-SafeEar is a real-time, low-latency audio intelligence system built to protect
-children by continuously monitoring environmental audio for distress cues, screaming,
-abnormal sounds, and unauthorized voices, dispatching live GPS alerts within 2 seconds.
-
-## KEY ENGINEERING HIGHLIGHTS
-- Architected a 3-stage audio pipeline:
-  1. Silero VAD (Voice Activity Detection) - isolates active human speech.
-  2. YAMNet (Sound Classification) - detects distress and environmental acoustic threats.
-  3. ReDimNet2 (Speaker Verification) - identifies unknown voices vs. authorized parents.
-- Optimized pipeline for mobile CPU execution, achieving sub-500ms inference latency.
-- Achieved 95% stranger-detection accuracy across Android SDK 26-35 using dual-confidence
-  cosine similarity scoring, reducing false alarms by 15%.
-- Built high-speed push notifications and GPS location dispatch in <2 seconds using
-  FastAPI on Render, Redis caching, and Firebase Cloud Messaging (FCM).
-
-## PERFORMANCE BENCHMARKS
-- Audio Inference Latency: <500 ms on mobile CPU hardware
-- GPS Push Alert Dispatch: <2 seconds via Redis + FCM
-- Voice Recognition Accuracy: 95% stranger accuracy
-
-## TECH STACK
-Python, FastAPI, Kotlin (Android SDK 26-35), Redis, Firebase Cloud Messaging,
-Silero VAD, YAMNet, ReDimNet2, PostgreSQL
-`,
-                },
-
-                "sensai.md": {
-                  type: "file",
-                  name: "sensai.md",
-                  permissions: "-rw-r--r--",
-                  size: 2320,
-                  updatedAt: "2026-11-10 10:00",
-                  category: "AI Web Platform",
-                  content: `# SENSAI — AI Career Coach & Job-Preparation Suite
-
-**Category:** Full Stack AI Web Platform
-**Period:**   June 2025 – July 2025
-**Repo:**     https://github.com/bhagya0705/sensai
-**Live Demo:** https://sensai-nine-amber.vercel.app/
-
-## ARCHITECTURAL OVERVIEW
-SensAI is an end-to-end career suite that provides automated, industry-tailored
-resume generation, customized cover letter creation, and dynamic AI-powered interview
-simulations based on user skills and target job descriptions.
-
-## KEY ENGINEERING HIGHLIGHTS
-- Created 3 modular full-stack utilities: dynamic resume builder, customized cover letter
-  generator, and role-specific AI interview quiz system.
-- Connected structured Gemini prompts to Next.js API routes to generate personalized
-  industry guidance from user background data.
-- Implemented Neon serverless PostgreSQL with Prisma ORM for resilient data persistence.
-- Integrated Inngest for reliable background task orchestration and prompt processing.
-
-## TECH STACK
-Next.js, Neon Serverless PostgreSQL, Prisma ORM, Inngest Queue, Gemini AI, TailwindCSS
-`,
-                },
-
+                ...Object.fromEntries(projects.map(projectFile).map(file => [file.name, file])),
                 "llm-shield.md": {
                   type: "file",
                   name: "llm-shield.md",
                   permissions: "-rw-r--r--",
                   size: 1950,
-                  updatedAt: "2026-11-10 10:00",
+                  updatedAt: "2026-12-28 21:17",
                   category: "AI Security",
                   content: `# LLM-SHIELD — AI Application Guardrail & Input Sanitizer
 
@@ -367,14 +285,14 @@ and outgoing model completions for:
               type: "dir",
               name: "certs",
               permissions: "drwxr-xr-x",
-              updatedAt: "2026-11-10 10:00",
+              updatedAt: "2026-12-28 21:17",
               children: {
                 "jee-advanced-2023.txt": {
                   type: "file",
                   name: "jee-advanced-2023.txt",
                   permissions: "-rw-r--r--",
                   size: 420,
-                  updatedAt: "2026-11-10 10:00",
+                  updatedAt: "2026-12-28 21:17",
                   content: `EXAMINATION: Joint Entrance Examination (Advanced) 2023
 RESULT:      All India Rank 12,307
 ORGANIZER:   IIT Guwahati
@@ -386,7 +304,7 @@ CANDIDATE:   Bhagya Dhingra
                   name: "flipkart-grid.txt",
                   permissions: "-rw-r--r--",
                   size: 380,
-                  updatedAt: "2026-11-10 10:00",
+                  updatedAt: "2026-12-28 21:17",
                   content: `EVENT:       Flipkart GRiD 6.0 - Flagship National Engineering Challenge
 TRACK:       Software Development Challenge
 YEAR:        2024
@@ -398,7 +316,7 @@ CANDIDATE:   Bhagya Dhingra
                   name: "acm-leadership.txt",
                   permissions: "-rw-r--r--",
                   size: 450,
-                  updatedAt: "2026-11-10 10:00",
+                  updatedAt: "2026-12-28 21:17",
                   content: `POSITION:    Web Development Lead
 ORGANIZATION: Association for Computing Machinery (ACM) LNMIIT Chapter
 PERIOD:      November 2024 – Present

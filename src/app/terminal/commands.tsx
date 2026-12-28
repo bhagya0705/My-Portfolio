@@ -1,3 +1,4 @@
+import { projects } from "../projects";
 import React from "react";
 import {
   CommandDefinition,
@@ -126,7 +127,7 @@ register({
 
           <div className="pt-2 border-t border-white/10 text-[11px] text-slate-400 flex flex-wrap gap-x-4 gap-y-1">
             <span>💡 Pro-tips:</span>
-            <span>`cat study-buddy`</span>
+            <span>`cat codeatlas`</span>
             <span>`cat safeear`</span>
             <span>`sudo hire-me`</span>
             <span>`matrix`</span>
@@ -157,7 +158,7 @@ register({
     output: (
       <div className="text-slate-200 font-mono text-xs">
         <span className="text-emerald-400 font-bold">bhagya</span>
-        <span className="text-slate-400"> — Full-Stack Web Architect & AI Systems Engineer (LNMIIT '27)</span>
+        <span className="text-slate-400"> — Full-Stack & Backend Developer (LNMIIT '27)</span>
       </div>
     ),
   }),
@@ -377,13 +378,13 @@ register({
                 <div className="flex gap-4 text-slate-400">
                   <span className="w-24 text-slate-500">drwxr-xr-x</span>
                   <span className="w-12 text-slate-500 text-right">4096</span>
-                  <span className="w-28 text-slate-500">2026-11-10</span>
+                  <span className="w-28 text-slate-500">2026-12-28</span>
                   <span className="text-cyan-400 font-bold">.</span>
                 </div>
                 <div className="flex gap-4 text-slate-400">
                   <span className="w-24 text-slate-500">drwxr-xr-x</span>
                   <span className="w-12 text-slate-500 text-right">4096</span>
-                  <span className="w-28 text-slate-500">2026-11-10</span>
+                  <span className="w-28 text-slate-500">2026-12-28</span>
                   <span className="text-cyan-400 font-bold">..</span>
                 </div>
               </>
@@ -605,17 +606,17 @@ register({
         </div>
 
         <p className="text-slate-300 leading-relaxed">
-          I build production-grade web applications and AI-driven architectures with a laser focus on
-          low latency, high reliability, and clean system design. Currently pursuing B.Tech in CSE at
+          I'm a final-year CSE student building full-stack apps and low-latency services with
+          Next.js, TypeScript, FastAPI and PostgreSQL. I'm pursuing my B.Tech at
           The LNM Institute of Information Technology, Jaipur (2023–2027) with a CGPA of 7.98/10.0.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-slate-300">
           <div className="p-2 rounded-lg bg-white/[0.03] border border-white/10">
-            <span className="text-violet-400 font-semibold">Specialization:</span> Full-Stack & AI Systems
+            <span className="text-violet-400 font-semibold">Specialization:</span> Full-Stack & Backend
           </div>
           <div className="p-2 rounded-lg bg-white/[0.03] border border-white/10">
-            <span className="text-cyan-400 font-semibold">Problem Solving:</span> 600+ LeetCode Solved
+            <span className="text-cyan-400 font-semibold">Problem Solving:</span> 700+ LeetCode solved (1734 rating)
           </div>
           <div className="p-2 rounded-lg bg-white/[0.03] border border-white/10">
             <span className="text-amber-400 font-semibold">Industry Exp:</span> Maruti Suzuki Intern ('26)
@@ -646,110 +647,23 @@ register({
           <span className="text-slate-500 text-[11px] font-normal">Use `cat &lt;project-name&gt;` for deep dives</span>
         </div>
 
-        {/* Project 1 */}
-        <div className="p-3 rounded-xl bg-white/[0.03] border border-violet-500/30 space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-base font-bold text-white flex items-center gap-2">
-              <span>Study Buddy</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30">
-                Full Stack / AI
-              </span>
-            </span>
-            <span className="text-slate-500 text-[11px]">June 2026 – July 2026</span>
+        {projects.map((project) => (
+          <div key={project.id} className={`p-3 rounded-xl bg-white/[0.03] border ${project.accentBorder} space-y-2`}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-base font-bold text-white">{project.title}</span>
+              <span className="text-slate-400 text-[11px]">{project.period}</span>
+            </div>
+            <p className="text-slate-300 text-xs leading-relaxed">{project.summary}</p>
+            <div className="text-[11px] text-cyan-300">{project.tags.join(" / ")}</div>
+            <div className="text-xs text-violet-300 flex flex-wrap gap-4">
+              <span>cat {project.command}</span>
+              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
+              {project.liveUrl && (
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">Live Demo</a>
+              )}
+            </div>
           </div>
-          <p className="text-slate-300 text-xs leading-relaxed">
-            Full-stack learning platform turning user study documents into contextual summaries, interactive flashcards, quizzes, and grounded Q&A using chunk-level vector embeddings and pgvector similarity search.
-          </p>
-          <div className="flex flex-wrap gap-1 text-[11px] text-cyan-300">
-            <span className="bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">React.js</span>
-            <span className="bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">FastAPI</span>
-            <span className="bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">PostgreSQL</span>
-            <span className="bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">pgvector</span>
-            <span className="bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">Gemini API</span>
-          </div>
-          <div className="text-[11px] text-slate-400 pt-1 flex items-center justify-between">
-            <span>Metric: Zero hallucination document grounding</span>
-            <span className="text-violet-400 font-semibold cursor-pointer">Command: `cat study-buddy`</span>
-          </div>
-        </div>
-
-        {/* Project 2 */}
-        <div className="p-3 rounded-xl bg-white/[0.03] border border-cyan-500/30 space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-base font-bold text-white flex items-center gap-2">
-              <span>SafeEar</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                AI/ML Systems
-              </span>
-            </span>
-            <span className="text-slate-500 text-[11px]">Jan 2026 – April 2026</span>
-          </div>
-          <p className="text-slate-300 text-xs leading-relaxed">
-            Child safety surveillance audio pipeline operating on mobile CPU in &lt;500ms using Silero VAD, YAMNet classification, and ReDimNet2 speaker verification, dispatching live GPS coordinates in &lt;2s.
-          </p>
-          <div className="flex flex-wrap gap-1 text-[11px] text-cyan-300">
-            <span className="bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">Python</span>
-            <span className="bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">FastAPI</span>
-            <span className="bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">Kotlin</span>
-            <span className="bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">Redis</span>
-            <span className="bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">Firebase Cloud Messaging</span>
-          </div>
-          <div className="text-[11px] text-slate-400 pt-1 flex items-center justify-between">
-            <span>Benchmark: 95% stranger accuracy • &lt;500ms inference</span>
-            <a
-              href="https://github.com/bhagya0705/SafeEar"
-              target="_blank"
-              rel="noreferrer"
-              className="text-cyan-400 hover:underline flex items-center gap-1"
-            >
-              <span>GitHub</span>
-              <ExternalLink size={11} />
-            </a>
-          </div>
-        </div>
-
-        {/* Project 3 */}
-        <div className="p-3 rounded-xl bg-white/[0.03] border border-emerald-500/30 space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-base font-bold text-white flex items-center gap-2">
-              <span>SensAI</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                AI Web Platform
-              </span>
-            </span>
-            <span className="text-slate-500 text-[11px]">June 2025 – July 2025</span>
-          </div>
-          <p className="text-slate-300 text-xs leading-relaxed">
-            AI career suite with resume builder, cover letter generator, and dynamic interview simulations powered by Gemini AI and Inngest background job orchestration on serverless PostgreSQL.
-          </p>
-          <div className="flex flex-wrap gap-1 text-[11px] text-cyan-300">
-            <span className="bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">Next.js</span>
-            <span className="bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">Neon Serverless</span>
-            <span className="bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">Prisma</span>
-            <span className="bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">Inngest</span>
-            <span className="bg-white/[0.04] px-2 py-0.5 rounded border border-white/5">Gemini AI</span>
-          </div>
-          <div className="text-[11px] text-slate-400 pt-1 flex items-center justify-between">
-            <a
-              href="https://sensai-nine-amber.vercel.app/"
-              target="_blank"
-              rel="noreferrer"
-              className="text-emerald-400 hover:underline flex items-center gap-1"
-            >
-              <span>Live Demo</span>
-              <ExternalLink size={11} />
-            </a>
-            <a
-              href="https://github.com/bhagya0705/sensai"
-              target="_blank"
-              rel="noreferrer"
-              className="text-cyan-400 hover:underline flex items-center gap-1"
-            >
-              <span>GitHub</span>
-              <ExternalLink size={11} />
-            </a>
-          </div>
-        </div>
+        ))}
       </div>
     ),
   }),
@@ -776,21 +690,21 @@ register({
           <div>
             <div className="text-violet-400 font-semibold mb-1">AI & Backend:</div>
             <div className="text-slate-300 pl-2">
-              RAG Architecture, Google Gemini API, FastAPI, PostgreSQL, pgvector, Prisma ORM, Redis, Firebase Cloud Messaging, SQLAlchemy, JWT Authentication, Inngest Background Jobs
+              RAG, BM25, semantic search, speaker embeddings, NetworkX, Gemini API, FastAPI, REST APIs, PostgreSQL (Neon), MySQL, MongoDB, pgvector, Prisma ORM, Redis, Firebase Cloud Messaging, SQLAlchemy, JWT Authentication, Inngest Background Jobs
             </div>
           </div>
 
           <div>
             <div className="text-cyan-400 font-semibold mb-1">Frontend & Web:</div>
             <div className="text-slate-300 pl-2">
-              React.js (v18), Next.js, Tailwind CSS (v4), Framer Motion / Motion, Shadcn UI, Vite, Node.js, Express.js
+              React.js, Next.js, React Flow, Tailwind CSS, Git, GitHub, Framer Motion / Motion, Shadcn UI, Vite, Node.js, Express.js
             </div>
           </div>
 
           <div>
             <div className="text-emerald-400 font-semibold mb-1">CS Fundamentals:</div>
             <div className="text-slate-300 pl-2">
-              Data Structures & Algorithms (600+ LeetCode Solved), Object-Oriented Design, Operating Systems, Database Management Systems, Computer Networks, Complexity Analysis
+              Data Structures & Algorithms (700+ LeetCode Solved), Object-Oriented Design, Operating Systems, Database Management Systems, Computer Networks, Complexity Analysis
             </div>
           </div>
         </div>
@@ -842,7 +756,7 @@ register({
               <span className="text-cyan-400 text-[11px]">2024 – Present</span>
             </div>
             <div className="text-violet-300 text-[11px] font-semibold">General Body Member • Jaipur, India</div>
-            <p className="text-slate-300 mt-1">Liaised between student body and administration to coordinate campus facilities and operations.</p>
+            <p className="text-slate-300 mt-1">Represent students on the hostel affairs committee and help resolve concerns about facilities and mess services.</p>
           </div>
         </div>
       </div>
@@ -902,7 +816,7 @@ register({
           <div className="flex items-start gap-2.5">
             <span className="text-yellow-400 font-bold">•</span>
             <div>
-              <span className="text-white font-bold">600+ LeetCode Problems Solved: </span>
+              <span className="text-white font-bold">700+ LeetCode Problems Solved: </span>
               <span>Active problem-solver across dynamic programming, graph theory, trees, and system design.</span>
               <div className="text-yellow-400 text-[11px]">leetcode.com/u/bhagya_0705</div>
             </div>
@@ -951,7 +865,7 @@ register({
             <span>LeetCode Stats (@bhagya_0705)</span>
           </span>
           <span className="px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-300 text-[10px] font-bold border border-yellow-500/30">
-            600+ Solved
+            700+ Solved
           </span>
         </div>
 
@@ -971,7 +885,7 @@ register({
         </div>
 
         <div className="pt-2 text-[11px] text-slate-400 flex items-center justify-between border-t border-white/10">
-          <span>Target: Constant time & optimal space complexity</span>
+          <span>Contest rating 1734</span>
           <a
             href="https://leetcode.com/u/bhagya_0705"
             target="_blank"
@@ -1016,8 +930,8 @@ register({
             <div className="text-[11px] text-slate-400">Child safety surveillance system with Silero VAD, YAMNet, and ReDimNet2.</div>
           </div>
           <div className="p-2 rounded bg-black/25 border border-white/5">
-            <div className="text-emerald-300 font-bold">sensai</div>
-            <div className="text-[11px] text-slate-400">AI career coach with resume builder and Gemini AI interview simulation suite.</div>
+            <div className="text-emerald-300 font-bold">CodeAtlas</div>
+            <div className="text-[11px] text-slate-400">Interactive Python call graphs and hybrid code search with GitHub citations.</div>
           </div>
           <div className="p-2 rounded bg-black/25 border border-white/5">
             <div className="text-violet-300 font-bold">Study Buddy</div>
@@ -1083,7 +997,7 @@ register({
           <span>CONTACT & RECRUITING CHANNELS</span>
           <span className="text-emerald-400 font-semibold text-[11px] flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Open for Summer 2026 Internships
+            Open to software engineering roles
           </span>
         </div>
 
@@ -1159,15 +1073,15 @@ register({
           <div><span className="text-violet-400 font-bold">OS:</span> BhagyaOS v2.4 (x86_64 Full-Stack)</div>
           <div><span className="text-violet-400 font-bold">Host:</span> LNMIIT Jaipur (B.Tech CSE '27)</div>
           <div><span className="text-violet-400 font-bold">Kernel:</span> React 18.3.1 / Vite 6 / TypeScript 5.7</div>
-          <div><span className="text-violet-400 font-bold">Uptime:</span> 3 Years Undergraduate (CGPA: 7.98)</div>
+          <div><span className="text-violet-400 font-bold">Uptime:</span> Final-year CSE student (CGPA: 7.98)</div>
           <div><span className="text-violet-400 font-bold">Shell:</span> bsh (Bhagya Shell) v2.0</div>
           <div><span className="text-violet-400 font-bold">DE:</span> Tailwind CSS 4.0 + Motion v12</div>
           <div><span className="text-violet-400 font-bold">Terminal:</span> custom-dev-terminal</div>
-          <div><span className="text-violet-400 font-bold">CPU:</span> Algorithms & Data Structures @ 600+ LeetCode Solved</div>
+          <div><span className="text-violet-400 font-bold">CPU:</span> Algorithms & Data Structures @ 700+ LeetCode Solved</div>
           <div><span className="text-violet-400 font-bold">GPU:</span> RAG / pgvector / Gemini API / Silero VAD</div>
           <div><span className="text-violet-400 font-bold">Memory:</span> 94.2% CBSE XII • JEE Adv AIR 12,307</div>
           <div><span className="text-violet-400 font-bold">Internship:</span> Maruti Suzuki India Limited (Summer 2026)</div>
-          <div><span className="text-violet-400 font-bold">Status:</span> <span className="text-emerald-400 font-bold">Open for Summer 2026 Software Internships</span></div>
+          <div><span className="text-violet-400 font-bold">Status:</span> <span className="text-emerald-400 font-bold">Open to software engineering roles</span></div>
         </div>
       </div>
     ),
@@ -1175,29 +1089,15 @@ register({
 });
 
 // Direct Project Shortcut Commands
-register({
-  name: "study-buddy",
-  description: "Inspect Study Buddy project architecture",
-  usage: "study-buddy",
-  category: "projects",
-  execute: (_args, ctx) => COMMAND_REGISTRY["cat"].execute(["study-buddy"], ctx),
-});
-
-register({
-  name: "safeear",
-  description: "Inspect SafeEar audio surveillance intelligence system",
-  usage: "safeear",
-  category: "projects",
-  execute: (_args, ctx) => COMMAND_REGISTRY["cat"].execute(["safeear"], ctx),
-});
-
-register({
-  name: "sensai",
-  description: "Inspect SensAI career coach platform",
-  usage: "sensai",
-  category: "projects",
-  execute: (_args, ctx) => COMMAND_REGISTRY["cat"].execute(["sensai"], ctx),
-});
+for (const project of projects) {
+  register({
+    name: project.command,
+    description: `Inspect ${project.title} project architecture`,
+    usage: project.command,
+    category: "projects",
+    execute: (_args, ctx) => COMMAND_REGISTRY["cat"].execute([project.command], ctx),
+  });
+}
 
 register({
   name: "llm-shield",
@@ -1263,7 +1163,7 @@ register({
        <_____________> ===[ COFFEE BREWED ]===
        |             |/
        | 100% ARABICA|  Status: 200 OK
-       |   READY TO  |  Fuel for 600+ LeetCode problems
+       |   READY TO  |  Fuel for 700+ LeetCode problems
        |    CODE     |\\
        |_____________|/
         \\___________/
