@@ -23,7 +23,7 @@ html:has(.welcome[open]) {
     radial-gradient(ellipse 58% 38% at 18% 14%, #49209173, transparent),
     radial-gradient(ellipse 52% 42% at 82% 92%, #183e8b70, transparent),
     radial-gradient(ellipse at center, #10102a, #040511 70%);
-  animation: welcome-exit .62s 2.15s cubic-bezier(.76,0,.24,1) forwards;
+  animation: welcome-exit .36s 1s cubic-bezier(.76,0,.24,1) forwards;
 }
 
 .welcome-wave {
@@ -31,7 +31,7 @@ html:has(.welcome[open]) {
   inset: -4% auto auto -15%;
   width: 130%;
   height: 44%;
-  animation: welcome-drift 3s ease-out both;
+  animation: welcome-drift 1.5s ease-out both;
 }
 
 .welcome-wave.lower {
@@ -43,7 +43,7 @@ html:has(.welcome[open]) {
 .welcome-stars {
   position: absolute;
   inset: 0;
-  animation: welcome-stars 2.9s ease-out both;
+  animation: welcome-stars 1.5s ease-out both;
 }
 
 .welcome-stars i {
@@ -68,7 +68,7 @@ html:has(.welcome[open]) {
   font-size: min(9.4vw, 17vh);
   line-height: 1.2;
   letter-spacing: -.065em;
-  animation: welcome-settle 2.6s ease-out both;
+  animation: welcome-settle 1.4s ease-out both;
 }
 
 .welcome-kicker {
@@ -81,7 +81,7 @@ html:has(.welcome[open]) {
   letter-spacing: .5em;
   color: #c4caff;
   margin-bottom: 1.2em;
-  animation: welcome-label .7s ease-out both;
+  animation: welcome-label .4s ease-out both;
 }
 
 .welcome-kicker::before, .welcome-kicker::after {
@@ -103,7 +103,7 @@ html:has(.welcome[open]) {
 
 .welcome-word > * {
   display: block;
-  animation: welcome-rise .86s .12s cubic-bezier(.2,.8,.2,1) both;
+  animation: welcome-rise .52s .04s cubic-bezier(.2,.8,.2,1) both;
 }
 
 .welcome-word strong { font-weight: 700; }
@@ -115,7 +115,7 @@ html:has(.welcome[open]) {
   background: linear-gradient(105deg, #d3baff, #aa8cff 35%, #73e5ff);
   background-clip: text;
   color: transparent;
-  animation-delay: .29s;
+  animation-delay: .14s;
 }
 
 .welcome button {

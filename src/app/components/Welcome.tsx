@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import "./Welcome.css";
@@ -7,7 +7,6 @@ const seenKey = "portfolio-intro-seen";
 
 function shouldPlay() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  if (new URLSearchParams(window.location.search).get("intro") === "1") return true;
   try {
     return !sessionStorage.getItem(seenKey);
   } catch {
@@ -52,7 +51,7 @@ export function Welcome() {
   const [playing, setPlaying] = useState(() => pathname === "/" && !hash && shouldPlay());
   const dialog = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = dialog.current;
     if (!node) {
       setPlaying(false);
@@ -65,7 +64,7 @@ export function Welcome() {
       // Private browsing can disable session storage.
     }
     const finish = () => setPlaying(false);
-    const timeout = window.setTimeout(finish, 3200);
+    const timeout = window.setTimeout(finish, 1450);
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     media.addEventListener("change", finish);
     return () => {

@@ -1,104 +1,15 @@
+import { Skills } from "./Background";
 import {
-  Code2,
-  Brain,
-  GraduationCap,
   Award,
-  Users,
   Trophy,
   ExternalLink,
-  MapPin,
-  BookOpen,
-  Zap,
-  Briefcase,
   CheckCircle2,
-  Terminal,
   ArrowRight,
   Sparkles,
 } from "lucide-react";
 import { SiLeetcode } from "react-icons/si";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 25 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.04, duration: 0.32, ease: [0.16, 1, 0.3, 1] },
-  }),
-};
-
-const skillCategories = [
-  {
-    category: "Languages",
-    icon: Code2,
-    gradient: "from-amber-500 to-orange-500",
-    color: "text-amber-400",
-    skills: ["Python", "C/C++", "Java", "JavaScript", "TypeScript", "SQL"],
-  },
-  {
-    category: "AI & Backend",
-    icon: Brain,
-    gradient: "from-violet-500 to-indigo-500",
-    color: "text-violet-400",
-    skills: [
-      "RAG",
-      "BM25",
-      "Semantic Search",
-      "Speaker Embeddings",
-      "NetworkX",
-      "Gemini API",
-      "FastAPI",
-      "REST APIs",
-      "PostgreSQL",
-      "pgvector",
-      "Prisma",
-      "Redis",
-      "Firebase Cloud Messaging",
-      "SQLAlchemy",
-      "JWT",
-      "Inngest",
-    ],
-  },
-  {
-    category: "Frontend & Web",
-    icon: Zap,
-    gradient: "from-cyan-500 to-blue-500",
-    color: "text-cyan-400",
-    skills: [
-      "React.js",
-      "Next.js",
-      "Tailwind CSS",
-      "React Flow",
-      "Shadcn UI",
-      "Node.js",
-      "Express.js",
-      "HTML5 / CSS3",
-    ],
-  },
-  {
-    category: "Databases & Tools",
-    icon: BookOpen,
-    gradient: "from-emerald-500 to-teal-500",
-    color: "text-emerald-400",
-    skills: ["PostgreSQL (Neon)", "pgvector", "MongoDB", "MySQL", "Redis", "Git", "GitHub"],
-  },
-  {
-    category: "CS Fundamentals",
-    icon: Terminal,
-    gradient: "from-pink-500 to-rose-500",
-    color: "text-pink-400",
-    skills: [
-      "Data Structures & Algorithms",
-      "Object-Oriented Design (OOD)",
-      "Operating Systems",
-      "Computer Networks",
-      "Database Management Systems",
-      "Computer Architecture",
-      "Complexity Analysis",
-    ],
-  },
-];
 
 const experiences = [
   {
@@ -107,10 +18,10 @@ const experiences = [
     location: "Gurugram, Haryana",
     period: "May 2026 – June 2026",
     badge: "Internship",
-    badgeColor: "text-cyan-400 border-cyan-500/30 bg-cyan-500/10",
+    badgeColor: "text-cyan-700 dark:text-cyan-400 border-cyan-500/30 bg-cyan-500/10",
     highlights: [
-      "Analyzed historical IT service tickets to identify recurring incident trends, system bottlenecks, and understand enterprise support workflows.",
-      "Collaborated with cross-functional technical teams to study operational data and identify concrete opportunities to improve application sustenance efficiency.",
+      "Reviewed historical IT service tickets to identify recurring incidents and bottlenecks.",
+      "Worked with technical teams to identify improvements to application support workflows.",
     ],
   },
   {
@@ -119,10 +30,10 @@ const experiences = [
     location: "Jaipur, Rajasthan",
     period: "November 2024 – Present",
     badge: "Leadership",
-    badgeColor: "text-violet-400 border-violet-500/30 bg-violet-500/10",
+    badgeColor: "text-violet-700 dark:text-violet-400 border-violet-500/30 bg-violet-500/10",
     highlights: [
       "Organize development sprints, hands-on workshops, and mentorship initiatives to help collegiate members build production-ready web applications.",
-      "Spearhead technical initiatives and community projects using React, modern JavaScript, and web architecture standards.",
+      "Lead community projects using React and JavaScript.",
     ],
   },
   {
@@ -131,7 +42,7 @@ const experiences = [
     location: "Jaipur, Rajasthan",
     period: "2024 – Present",
     badge: "Responsibility",
-    badgeColor: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
+    badgeColor: "text-emerald-700 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
     highlights: [
       "Represent students on the hostel affairs committee and help resolve concerns about facilities and mess services.",
     ],
@@ -163,7 +74,7 @@ const achievements = [
     detail: "Reached a LeetCode contest rating of 1734.",
     icon: SiLeetcode,
     year: "Active",
-    color: "text-yellow-400",
+    color: "text-yellow-700 dark:text-yellow-400",
     link: "https://leetcode.com/u/bhagya_0705",
   },
   {
@@ -171,21 +82,21 @@ const achievements = [
     detail: "Secured All India Rank 12,307 among over 200,000 top qualifying engineering applicants nationally.",
     icon: Trophy,
     year: "2023",
-    color: "text-amber-400",
+    color: "text-amber-700 dark:text-amber-400",
   },
   {
     title: "Flipkart GRiD 6.0",
     detail: "Participant in Flipkart's flagship national technology campus challenge.",
     icon: Award,
     year: "2024",
-    color: "text-cyan-400",
+    color: "text-cyan-700 dark:text-cyan-400",
   },
   {
     title: "IICPC Competitive Programming",
     detail: "Certificate of Participation in the International Collegiate Programming Contest qualifying track.",
     icon: Award,
     year: "2024",
-    color: "text-violet-400",
+    color: "text-violet-700 dark:text-violet-400",
   },
 ];
 
@@ -214,10 +125,7 @@ export function About() {
                 transition={{ duration: 0.6, delay: 0.1 }}
                 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.15]"
               >
-                Building with{" "}
-                <span className="bg-gradient-to-r from-violet-600 via-purple-600 to-cyan-500 dark:from-violet-400 dark:via-purple-300 dark:to-cyan-400 bg-clip-text text-transparent">
-                  Engineering Precision
-                </span>
+                About Me
               </motion.h1>
 
               <motion.div
@@ -287,7 +195,7 @@ export function About() {
               <div className="p-6 rounded-3xl border border-slate-200 dark:border-white/12 bg-white/90 dark:bg-[#0A0E29]/90 space-y-6 shadow-md dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
                 <div className="flex items-center gap-3.5 pb-4 border-b border-slate-200 dark:border-white/10">
                   <img
-                    src="/profile.png"
+                    src="/profile-small.webp"
                     alt="Bhagya Dhingra"
                     className="w-12 h-12 rounded-2xl object-cover object-top border border-slate-200 dark:border-white/20 shadow-md"
                   />
@@ -305,10 +213,6 @@ export function About() {
                   <div className="flex justify-between py-1 border-b border-slate-200 dark:border-white/10">
                     <span className="text-slate-500 dark:text-slate-400">Batch</span>
                     <span className="text-slate-800 dark:text-slate-200 font-medium">2023 – 2027</span>
-                  </div>
-                  <div className="flex justify-between py-1 border-b border-slate-200 dark:border-white/10">
-                    <span className="text-slate-500 dark:text-slate-400">CGPA</span>
-                    <span className="text-emerald-600 dark:text-emerald-400 font-bold">7.98 / 10</span>
                   </div>
                   <div className="flex justify-between py-1 border-b border-slate-200 dark:border-white/10">
                     <span className="text-slate-500 dark:text-slate-400">LeetCode</span>
@@ -347,11 +251,8 @@ export function About() {
       <section className="py-16 border-t border-slate-200 dark:border-white/10 bg-slate-100/50 dark:bg-[#050718]/60 transition-colors">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
-            <div className="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400 font-semibold mb-2">
-              Career Trajectory
-            </div>
             <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Experience & Leadership
+              Experience
             </h2>
           </div>
 
@@ -362,8 +263,8 @@ export function About() {
             {experiences.map((exp, idx) => (
               <motion.div
                 key={exp.role}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "0px 0px 160px 0px" }}
                 transition={{ duration: 0.32, delay: idx * 0.04 }}
                 className="relative md:pl-20 group"
@@ -409,62 +310,11 @@ export function About() {
         </div>
       </section>
 
-      {/* Technical Stack Grid */}
-      <section className="py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <div className="text-xs font-mono uppercase tracking-wider text-violet-600 dark:text-violet-400 font-semibold mb-2">
-              Capabilities Matrix
-            </div>
-            <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Technical Arsenal
-            </h2>
-            <p className="text-slate-600 dark:text-slate-400 text-sm mt-1 max-w-xl">
-              Languages, libraries, databases, and architectural domains practiced through production code and problem-solving.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {skillCategories.map((cat, idx) => {
-              const Icon = cat.icon;
-              return (
-                <motion.div
-                  key={cat.category}
-                  variants={fadeUp}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: "0px 0px 160px 0px" }}
-                  custom={idx}
-                  className="p-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/90 hover:bg-slate-50 dark:hover:bg-[#10163C] hover:border-slate-300 dark:hover:border-cyan-500/30 transition-colors space-y-4 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
-                >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`w-9 h-9 rounded-xl bg-gradient-to-tr ${cat.gradient} flex items-center justify-center text-white shadow`}
-                    >
-                      <Icon size={18} />
-                    </div>
-                    <h3 className="font-bold text-slate-900 dark:text-white text-base">{cat.category}</h3>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {cat.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#06081A] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-violet-500/40 transition-colors"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <Skills/>
+      <p className="wrap pb-12">CS fundamentals: data structures and algorithms, object-oriented design, operating systems, networks, databases, computer architecture and complexity analysis.</p>
 
       {/* Education & Achievements Split */}
-      <section className="py-16 border-t border-slate-200 dark:border-white/10 bg-slate-100/50 dark:bg-[#050718]/60 transition-colors">
+      <section id="education" className="py-16 border-t border-slate-200 dark:border-white/10 bg-slate-100/50 dark:bg-[#050718]/60 transition-colors">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             

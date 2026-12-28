@@ -2,9 +2,6 @@ import { projects } from "../projects";
 import React from "react";
 import {
   CommandDefinition,
-  CommandContext,
-  CommandResult,
-  TerminalThemeId,
 } from "./types";
 import {
   INITIAL_VFS,
@@ -12,12 +9,11 @@ import {
   formatDisplayPath,
   getNode,
   listDirectory,
-  readFile,
   getTree,
   getCompletionOptions,
 } from "./virtualFileSystem";
 import { TERMINAL_THEMES } from "./themes";
-import { ExternalLink, Download, Sparkles, CheckCircle2 } from "lucide-react";
+import { ExternalLink, Download, CheckCircle2 } from "lucide-react";
 import { SiLeetcode } from "react-icons/si";
 
 export const COMMAND_REGISTRY: Record<string, CommandDefinition> = {};
@@ -1047,7 +1043,7 @@ register({
         <div className="md:col-span-5 flex flex-col items-center justify-center p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3">
           <div className="relative w-28 h-28 rounded-2xl overflow-hidden border border-violet-500/30 shadow-[0_0_20px_rgba(139,92,246,0.3)]">
             <img
-              src="/profile.png"
+              src="/profile.webp"
               alt="Bhagya Dhingra"
               className="w-full h-full object-cover object-top"
             />

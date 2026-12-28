@@ -20,13 +20,7 @@ import {
   ArrowRight,
   Sparkles,
   Terminal as TerminalIcon,
-  HelpCircle,
-  Folder,
-  FileCode,
-  Layout,
-  Layers,
 } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
 
 export function TerminalView() {
   const navigate = useNavigate();
@@ -67,12 +61,14 @@ export function TerminalView() {
 
   // Focus input automatically
   useEffect(() => {
-    inputRef.current?.focus();
+    inputRef.current?.focus({ preventScroll: true });
   }, []);
 
   // Scroll to bottom when entries update
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (entries.length > 1 || autocompleteSuggestions) {
+      bottomRef.current?.scrollIntoView({ block: "nearest" });
+    }
   }, [entries, autocompleteSuggestions]);
 
   // Initial welcome message
@@ -380,7 +376,7 @@ export function TerminalView() {
 
   // Keep focus on input when clicking terminal container
   const handleContainerClick = () => {
-    inputRef.current?.focus();
+    inputRef.current?.focus({ preventScroll: true });
   };
 
   const displayCwd = formatDisplayPath(cwd);
@@ -409,7 +405,7 @@ export function TerminalView() {
       >
         {/* ================= TERMINAL TITLE BAR ================= */}
         <div
-          className={`px-4 py-3 border-b border-white/10 flex items-center justify-between select-none ${currentTheme.titleBarBg}`}
+          className={`px-4 py-3 border-b border-white/10 flex flex-wrap gap-y-3 items-center justify-between select-none ${currentTheme.titleBarBg}`}
         >
           {/* Left: Window Control Dots */}
           <div className="flex items-center gap-2">
@@ -457,14 +453,14 @@ export function TerminalView() {
           </div>
 
           {/* Center / Right: Theme Switcher Pills & Action Controls */}
-          <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+          <div className="flex flex-wrap items-center gap-2" onClick={(e) => e.stopPropagation()}>
             {/* Theme Selector */}
-            <div className="flex items-center p-0.5 rounded-lg bg-black/40 border border-white/10 text-[10px] font-mono">
+            <div className="flex items-center p-0.5 rounded-lg bg-black/40 max-sm:order-last max-sm:w-full max-sm:justify-around border border-white/10 text-[10px] font-mono">
               {(["dark", "ubuntu", "powershell"] as TerminalThemeId[]).map((tId) => (
                 <button
                   key={tId}
                   onClick={() => setThemeId(tId)}
-                  className={`px-2 py-0.5 rounded transition-all ${
+                  className={`px-1.5 sm:px-2 py-1 text-xs whitespace-nowrap rounded transition-colors ${
                     themeId === tId
                       ? "bg-violet-600 text-white font-bold shadow"
                       : "text-slate-400 hover:text-white"
@@ -534,7 +530,7 @@ export function TerminalView() {
                         return parts.join(" ") + (s.endsWith("/") ? "" : " ");
                       });
                       setAutocompleteSuggestions(null);
-                      inputRef.current?.focus();
+                      inputRef.current?.focus({ preventScroll: true });
                     }}
                     className="px-2 py-0.5 rounded bg-white/[0.05] hover:bg-violet-600/30 hover:text-white border border-white/5"
                   >

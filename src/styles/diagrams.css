@@ -1,0 +1,471 @@
+.atlas,
+.atlas-placeholder {
+  margin-top: 32px;
+  min-height: 420px;
+  background: #0b1020;
+  color: #dce6fa;
+  border: 1px solid #48526b;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 16px 46px #08133517;
+}
+.atlas .tool-bar {
+  font-size: 12px;
+  height: 48px;
+  background: #13192d;
+}
+.atlas .tool-bar small {
+  margin-left: auto;
+  color: #88e8fc;
+  font-size: 11px;
+}
+.atlas-body {
+  display: grid;
+  grid-template-columns: 16% 54% 30%;
+  min-height: 380px;
+}
+.repo,
+.ask {
+  padding: 22px 15px;
+  font: 13px var(--mono);
+}
+.repo button,
+.repo b {
+  padding: 10px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  width: 100%;
+  gap: 7px;
+}
+.repo button {
+  color: #acbbd6;
+}
+.repo button:hover,
+.repo button[aria-pressed="true"] {
+  background: #212b45;
+  color: #a5dfff;
+}
+.graph-area {
+  border-inline: 1px solid #ffffff1c;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.graph {
+  position: relative;
+  min-height: 245px;
+  flex: 1;
+  background:
+    radial-gradient(#9095ef31 0.8px, transparent 1px) 0 0/15px 15px,
+    radial-gradient(ellipse, #222150, #10152a 75%);
+  container-type: inline-size;
+}
+.graph > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.graph button {
+  position: absolute;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  border-radius: 8px;
+  background: #191d39;
+  color: white;
+  border: 1px solid #565d87;
+  font: clamp(10px, 2.3cqw, 14px) var(--mono);
+  padding: 0 1.5cqw;
+  height: 42px;
+  gap: 5px;
+  transition: background 0.2s;
+}
+.graph button svg {
+  color: #b699ff;
+}
+.graph button.cited {
+  border-color: #9c87ff;
+}
+.graph button[aria-pressed="true"] {
+  background: #413592;
+  border-color: #cabdff;
+  box-shadow: 0 0 24px #8973ff4a;
+}
+.graph > svg path,
+.flow div > svg path {
+  stroke: #657498;
+  stroke-width: 1.5;
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.graph .connected path,
+.flow .connected path {
+  stroke: var(--wire, #927bff);
+  stroke-width: 2;
+}
+.graph .pulse,
+.flow .pulse {
+  display: none;
+}
+.is-visible .connected .pulse {
+  display: block;
+  stroke: #78efff;
+  stroke-dasharray: 10 90;
+  animation: transmit 1.9s linear infinite;
+}
+@keyframes transmit {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.snippet {
+  padding: 15px 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  border-top: 1px solid #ffffff1c;
+  color: #d1daf6;
+}
+.snippet strong {
+  color: #83e2ed;
+  font: 13px var(--mono);
+  margin-right: 6px;
+}
+.snippet pre {
+  margin-top: 10px;
+  min-height: 5em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  color: #cebafa;
+}
+.snippet code {
+  display: block;
+}
+.snippet code span {
+  color: #93a0bc;
+  margin-right: 12px;
+}
+.ask {
+  min-width: 0;
+  padding: 25px 20px;
+}
+.ask b {
+  color: #e3dcff;
+  font-size: 14px;
+}
+.ask b svg {
+  color: #bba6ff;
+}
+.ask label {
+  display: block;
+  margin: 20px 0 6px;
+  color: #b9c2d9;
+  font-size: 11px;
+}
+.ask select {
+  width: 100%;
+  background: #171f35;
+  border: 1px solid #445070;
+  border-radius: 7px;
+  padding: 10px 6px;
+  font:
+    13px "Plus Jakarta Sans",
+    sans-serif;
+}
+.run {
+  padding: 9px 12px;
+  margin: 10px 0 20px;
+  border-radius: 7px;
+  font:
+    600 13px "Plus Jakarta Sans",
+    sans-serif;
+}
+.answer {
+  border-top: 1px solid #ffffff20;
+  padding-top: 16px;
+}
+.answer > div {
+  font-size: 10px;
+  color: #93dffa;
+  position: relative;
+}
+.answer > div:before {
+  content: "";
+  position: absolute;
+  inset: -17px 0 auto;
+  background: linear-gradient(to right, #ac87fd, #6bf9ff);
+  height: 2px;
+  transform-origin: left;
+  animation: trace 0.55s ease-out both;
+}
+@keyframes trace {
+  from {
+    transform: scaleX(0);
+  }
+}
+.answer p {
+  font:
+    14px/1.6 "Plus Jakarta Sans",
+    sans-serif;
+  color: #e3eafa;
+  margin: 10px 0;
+  animation: enter 0.2s 0.28s backwards;
+}
+.answer button {
+  font-size: 11px;
+  padding: 6px;
+  background: #202944;
+  color: #c9c4ff;
+  border-radius: 5px;
+  margin: 0 6px 6px 0;
+}
+.answer button:hover,
+.answer button[aria-pressed="true"] {
+  color: #94f8ff;
+  text-decoration: underline;
+}
+.project-list {
+  padding: 54px 0 80px;
+}
+.project-list h1 {
+  margin-bottom: 26px;
+}
+.project-section {
+  padding-block: 54px;
+}
+.project-section .feature-head p {
+  margin-top: 6px;
+  font-weight: 600;
+  color: var(--violet);
+}
+.project-section p {
+  max-width: 85ch;
+}
+.project-section details {
+  border-block: 1px solid var(--rule);
+  padding: 16px 0;
+  margin-top: 24px;
+  font-size: 14px;
+}
+.project-section summary {
+  font-weight: 650;
+}
+.project-section ul {
+  list-style: disc;
+  padding: 16px 24px 0;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.designs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.outcomes > div {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+}
+.outcomes span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.outcomes strong {
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+.architecture {
+  margin: 30px 0;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  --wire: var(--violet);
+}
+.safeEar .architecture {
+  --wire: var(--aqua);
+}
+.studyBuddy .architecture {
+  --wire: var(--violet);
+}
+.sensAI .architecture {
+  --wire: var(--aqua);
+}
+.architecture h3 {
+  font-weight: 650;
+}
+.flow {
+  display: flex;
+  margin: 26px 0;
+  justify-content: space-between;
+}
+.flow > div {
+  width: 17%;
+  position: relative;
+}
+.flow button {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid var(--rule);
+  border-radius: 11px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 18px 5px;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.flow .adjacent button {
+  color: var(--wire);
+  border-color: color-mix(in srgb, var(--wire), transparent 55%);
+}
+.flow button[aria-pressed="true"] {
+  border-color: var(--wire);
+  background: var(--soft);
+}
+.flow div > svg {
+  position: absolute;
+  width: 22.1%;
+  left: 100%;
+  height: 10px;
+  top: calc(50% - 5px);
+}
+.architecture p {
+  font-size: 14px;
+  min-height: 3.5em;
+}
+.architecture p strong {
+  color: var(--ink);
+}
+@media (max-width: 1020px) {
+  .atlas-body {
+    grid-template-columns: 60% 40%;
+  }
+  .repo {
+    grid-column: 1/-1;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 8px;
+    border-bottom: 1px solid #ffffff20;
+  }
+  .repo button,
+  .repo b {
+    width: auto;
+  }
+}
+@media (max-width: 760px) {
+  .atlas-body,
+  .outcomes {
+    grid-template-columns: 100%;
+  }
+  .atlas .tool-bar {
+    font-size: 10px;
+    gap: 6px;
+    padding-inline: 9px;
+  }
+  .atlas .tool-bar small {
+    font-size: 9px;
+  }
+  .repo button,
+  .repo b {
+    padding: 7px;
+    font-size: 11px;
+  }
+  .snippet {
+    font-size: 12px;
+    padding: 12px;
+  }
+  .ask {
+    padding: 18px 14px;
+    border-top: 1px solid #ffffff26;
+  }
+  .architecture {
+    padding: 16px;
+  }
+  .flow {
+    flex-direction: column;
+    gap: 18px;
+    margin: 18px 0;
+  }
+  .flow > div {
+    width: 100%;
+  }
+  .flow button {
+    height: 48px;
+    flex-direction: row;
+    justify-content: start;
+    padding: 0 16px;
+  }
+  .flow div > svg {
+    top: 100%;
+    left: 27px;
+    width: 18px;
+    height: 10px;
+    transform-origin: 0 50%;
+    transform: translateY(-5px) rotate(90deg);
+  }
+  .architecture p {
+    min-height: 7em;
+  }
+}
+@container (max-width:445px) {
+  .graph button svg {
+    display: none;
+  }
+  .graph button {
+    padding: 0 1cqw;
+  }
+}
+
+.safeEar .flow button {
+  border-radius: 32px;
+}
+.studyBuddy .flow button {
+  border-radius: 4px 16px 16px 4px;
+  border-left-width: 4px;
+}
+.sensAI .flow button {
+  border-radius: 8px;
+  border-bottom-width: 3px;
+}
+.flow .connected .pulse {
+  stroke: var(--wire);
+  stroke-width: 3.5;
+}
+.dark .flow .connected .pulse {
+  stroke: #bdfaff;
+}
+@media (min-width: 1021px) {
+  .repo {
+    position: relative;
+  }
+  .repo button[aria-pressed="true"] {
+    position: relative;
+  }
+  .repo button[aria-pressed="true"]:after {
+    content: "";
+    position: absolute;
+    left: 100%;
+    width: 16px;
+    height: 2px;
+    background: var(--aqua);
+    transform-origin: left;
+    animation: trace 0.35s ease-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .answer p {
+    animation-delay: 0.38s;
+  }
+}

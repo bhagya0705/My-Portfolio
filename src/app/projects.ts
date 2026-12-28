@@ -1,4 +1,5 @@
-interface Project {
+export interface Project {
+  preview?: { image: string; width: number; height: number; video?: string; alt: string };
   title: string;
   id: string;
   command: string;
@@ -131,6 +132,7 @@ export const projects: Project[] = [
   {
     title: "SensAI",
     id: "sensAI",
+    preview: {image: "/sensai.webp", width:1100, height:591, alt: "SensAI live landing page"},
     command: "sensai",
     subtitle: "AI Career Coach & Job-Preparation Suite",
     category: "AI & ML Systems",

@@ -7,11 +7,8 @@ import {
   Github,
   Linkedin,
   ExternalLink,
-  Sparkles,
   Check,
   Copy,
-  Clock,
-  ArrowRight,
 } from "lucide-react";
 import { SiLeetcode } from "react-icons/si";
 import { motion } from "motion/react";
@@ -25,7 +22,7 @@ const contactCards = [
     value: "dhingrabhagya@gmail.com",
     action: "mailto:dhingrabhagya@gmail.com",
     copyable: "dhingrabhagya@gmail.com",
-    accent: "text-violet-400 border-violet-500/30",
+    accent: "text-violet-700 dark:text-violet-400 border-violet-500/30",
   },
   {
     icon: Phone,
@@ -33,7 +30,7 @@ const contactCards = [
     value: "+91-7849965012",
     action: "tel:+917849965012",
     copyable: "+917849965012",
-    accent: "text-cyan-400 border-cyan-500/30",
+    accent: "text-cyan-700 dark:text-cyan-400 border-cyan-500/30",
   },
   {
     icon: MapPin,
@@ -41,7 +38,7 @@ const contactCards = [
     value: "Jaipur, Rajasthan, India",
     action: null,
     copyable: null,
-    accent: "text-emerald-400 border-emerald-500/30",
+    accent: "text-emerald-700 dark:text-emerald-400 border-emerald-500/30",
   },
 ];
 
@@ -58,14 +55,14 @@ const socials = [
     name: "LinkedIn",
     handle: "in/bhagya-dhingra-27b899204",
     url: "https://www.linkedin.com/in/bhagya-dhingra-27b899204/",
-    color: "text-cyan-400 hover:text-cyan-300",
+    color: "text-cyan-700 dark:text-cyan-400 dark:hover:text-cyan-300",
   },
   {
     icon: SiLeetcode,
     name: "LeetCode",
     handle: "700+ solved / 1734 rating",
     url: "https://leetcode.com/u/bhagya_0705",
-    color: "text-yellow-400 hover:text-yellow-300",
+    color: "text-yellow-700 dark:text-yellow-400 dark:hover:text-yellow-300",
   },
 ];
 
@@ -79,8 +76,13 @@ export function Contact() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const handleCopy = (text: string, key: string) => {
-    navigator.clipboard.writeText(text);
+  const handleCopy = async (text: string, key: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      window.prompt("Copy this value", text);
+      return;
+    }
     setCopiedKey(key);
     setTimeout(() => setCopiedKey(null), 2000);
   };
@@ -106,6 +108,8 @@ export function Contact() {
           },
           import.meta.env.VITE_EMAILJS_PUBLIC_KEY
         );
+      } else {
+        throw new Error("Contact form is not configured");
       }
 
       setStatus("success");
@@ -113,7 +117,8 @@ export function Contact() {
 
       // Celebratory Confetti
       confetti({
-        particleCount: 80,
+        disableForReducedMotion: true,
+        particleCount: 36,
         spread: 60,
         origin: { y: 0.7 },
         colors: ["#8b5cf6", "#06b6d4", "#ec4899", "#10b981"],
@@ -142,15 +147,8 @@ export function Contact() {
             transition={{ duration: 0.5 }}
             className="space-y-4 max-w-2xl"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300 text-xs font-mono">
-              <Sparkles size={12} className="text-cyan-600 dark:text-cyan-300" />
-              <span>Get in Touch</span>
-            </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Let's Build{" "}
-              <span className="bg-gradient-to-r from-violet-600 via-purple-600 to-cyan-500 dark:from-violet-400 dark:via-purple-300 dark:to-cyan-400 bg-clip-text text-transparent">
-                Something Exceptional
-              </span>
+              Get in Touch
             </h1>
             <p className="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
               Get in touch about software engineering roles or a project we could build together.
@@ -171,10 +169,10 @@ export function Contact() {
                 return (
                   <div
                     key={card.label}
-                    className="p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/90 hover:bg-slate-50 dark:hover:bg-[#10163C] hover:border-slate-300 dark:hover:border-violet-500/30 transition-colors flex items-center justify-between gap-3 group shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
+                    className="p-3 sm:p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/90 hover:bg-slate-50 dark:hover:bg-[#10163C] hover:border-slate-300 dark:hover:border-violet-500/30 transition-colors flex items-center justify-between gap-3 group shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#06081A] border border-slate-200 dark:border-white/10 flex items-center justify-center flex-shrink-0">
+                      <div className="w-10 h-10 max-[390px]:hidden rounded-xl bg-slate-100 dark:bg-[#06081A] border border-slate-200 dark:border-white/10 flex items-center justify-center flex-shrink-0">
                         <Icon size={18} className={card.accent} />
                       </div>
                       <div className="min-w-0">
@@ -184,12 +182,12 @@ export function Contact() {
                         {card.action ? (
                           <a
                             href={card.action}
-                            className="text-sm font-semibold text-slate-900 dark:text-white hover:text-violet-600 dark:hover:text-violet-300 transition-colors truncate block"
+                            className="text-sm font-semibold text-slate-900 dark:text-white hover:text-violet-600 dark:hover:text-violet-300 transition-colors [overflow-wrap:anywhere] block"
                           >
                             {card.value}
                           </a>
                         ) : (
-                          <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                          <div className="text-sm font-semibold text-slate-900 dark:text-white [overflow-wrap:anywhere]">
                             {card.value}
                           </div>
                         )}
@@ -200,7 +198,7 @@ export function Contact() {
                       <button
                         onClick={() => handleCopy(card.copyable!, card.label)}
                         className="p-2 rounded-lg bg-slate-100 dark:bg-[#06081A] hover:bg-slate-200 dark:hover:bg-[#141A40] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all flex-shrink-0 border border-transparent dark:border-white/5"
-                        title="Copy to clipboard"
+                        aria-label={`Copy ${card.label}`}
                       >
                         {copiedKey === card.label ? (
                           <Check size={14} className="text-emerald-500" />
@@ -234,7 +232,7 @@ export function Contact() {
             </div>
 
             {/* Socials Link Cards */}
-            <div className="p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/90 space-y-3 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
+            <div className="p-3 sm:p-5 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0A0E29]/90 space-y-3 shadow-sm dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
               <div className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Online Profiles
               </div>
@@ -293,10 +291,10 @@ export function Contact() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-mono text-slate-600 dark:text-slate-300">Your Name *</label>
+                      <label className="text-xs font-mono text-slate-600 dark:text-slate-300" htmlFor="contact-name">Your Name *</label>
                       <input
                         type="text"
-                        name="name"
+                        name="name" id="contact-name"
                         required
                         value={formData.name}
                         onChange={handleChange}
@@ -305,10 +303,10 @@ export function Contact() {
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-xs font-mono text-slate-600 dark:text-slate-300">Email Address *</label>
+                      <label className="text-xs font-mono text-slate-600 dark:text-slate-300" htmlFor="contact-email">Email Address *</label>
                       <input
                         type="email"
-                        name="email"
+                        name="email" id="contact-email"
                         required
                         value={formData.email}
                         onChange={handleChange}
@@ -319,10 +317,10 @@ export function Contact() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono text-slate-600 dark:text-slate-300">Subject *</label>
+                    <label className="text-xs font-mono text-slate-600 dark:text-slate-300" htmlFor="contact-subject">Subject *</label>
                     <input
                       type="text"
-                      name="subject"
+                      name="subject" id="contact-subject"
                       required
                       value={formData.subject}
                       onChange={handleChange}
@@ -332,9 +330,9 @@ export function Contact() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-mono text-slate-600 dark:text-slate-300">Message *</label>
+                    <label className="text-xs font-mono text-slate-600 dark:text-slate-300" htmlFor="contact-message">Message *</label>
                     <textarea
-                      name="message"
+                      name="message" id="contact-message"
                       rows={5}
                       required
                       value={formData.message}

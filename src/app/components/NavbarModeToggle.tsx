@@ -1,4 +1,3 @@
-import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Terminal, Layout } from "lucide-react";
 import { motion } from "motion/react";
@@ -14,15 +13,14 @@ export function NavbarModeToggle({ className = "" }: NavbarModeToggleProps) {
   return (
     <div
       className={`inline-flex items-center p-1 rounded-xl bg-slate-200/60 dark:bg-white/[0.05] border border-slate-200 dark:border-white/10 text-xs font-mono shadow-inner ${className}`}
-      role="tablist"
+      role="group"
       aria-label="View Mode Switcher"
     >
       {/* Portfolio Mode Button */}
       <Link
         to="/"
-        className="relative px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 z-10"
-        role="tab"
-        aria-selected={!isTerminal}
+        className="relative px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 z-10"
+        aria-current={!isTerminal ? "page" : undefined}
         title="View standard GUI Portfolio"
       >
         {!isTerminal && (
@@ -47,9 +45,8 @@ export function NavbarModeToggle({ className = "" }: NavbarModeToggleProps) {
       {/* Terminal Mode Button */}
       <Link
         to="/terminal"
-        className="relative px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 z-10"
-        role="tab"
-        aria-selected={isTerminal}
+        className="relative px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 z-10"
+        aria-current={isTerminal ? "page" : undefined}
         title="Switch to interactive Developer Terminal"
       >
         {isTerminal && (
