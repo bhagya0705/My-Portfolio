@@ -14,6 +14,7 @@ import {
 import { SiLeetcode } from "react-icons/si";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll } from "motion/react";
+import { Welcome } from "./Welcome";
 import { AmbientBackground } from "./AmbientBackground";
 import { useTheme } from "../context/ThemeContext";
 import { NavbarModeToggle } from "./NavbarModeToggle";
@@ -72,6 +73,7 @@ export function Layout() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#03040B] text-slate-800 dark:text-slate-100 relative selection:bg-violet-500/30 selection:text-white flex flex-col font-sans transition-colors duration-300">
+      <Welcome />
       {CSS.supports("animation-timeline: scroll()") ? (
         <div className="scroll-progress" />
       ) : (

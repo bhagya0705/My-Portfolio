@@ -1,0 +1,155 @@
+html:has(.welcome[open]) {
+  overflow: hidden;
+}
+
+.welcome::backdrop {
+  background: transparent;
+}
+
+.welcome[open] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: #f7f7ff;
+  background:
+    radial-gradient(ellipse 58% 38% at 18% 14%, #49209173, transparent),
+    radial-gradient(ellipse 52% 42% at 82% 92%, #183e8b70, transparent),
+    radial-gradient(ellipse at center, #10102a, #040511 70%);
+  animation: welcome-exit .62s 2.15s cubic-bezier(.76,0,.24,1) forwards;
+}
+
+.welcome-wave {
+  position: absolute;
+  inset: -4% auto auto -15%;
+  width: 130%;
+  height: 44%;
+  animation: welcome-drift 3s ease-out both;
+}
+
+.welcome-wave.lower {
+  inset: auto -15% -4% auto;
+  rotate: 180deg;
+  animation-delay: .08s;
+}
+
+.welcome-stars {
+  position: absolute;
+  inset: 0;
+  animation: welcome-stars 2.9s ease-out both;
+}
+
+.welcome-stars i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #bbcaff;
+  border-radius: 50%;
+  opacity: .55;
+}
+
+.welcome-stars i:nth-child(7n) {
+  width: 10px;
+  height: 10px;
+  opacity: 1;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+
+.welcome h1 {
+  position: relative;
+  text-align: center;
+  font-size: min(9.4vw, 17vh);
+  line-height: 1.2;
+  letter-spacing: -.065em;
+  animation: welcome-settle 2.6s ease-out both;
+}
+
+.welcome-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4em;
+  font: 500 clamp(11px, 1vw, 16px) "JetBrains Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: .5em;
+  color: #c4caff;
+  margin-bottom: 1.2em;
+  animation: welcome-label .7s ease-out both;
+}
+
+.welcome-kicker::before, .welcome-kicker::after {
+  content: "";
+  width: 5em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #9385fa);
+}
+
+.welcome-kicker::after { rotate: 180deg; }
+
+.welcome-word {
+  display: inline-block;
+  vertical-align: top;
+  overflow: hidden;
+  padding: 0 .12em .15em;
+  margin: 0 -.08em;
+}
+
+.welcome-word > * {
+  display: block;
+  animation: welcome-rise .86s .12s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.welcome-word strong { font-weight: 700; }
+
+.welcome-word em {
+  font: italic 1.1em/1.1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.06em;
+  padding-inline: .08em;
+  background: linear-gradient(105deg, #d3baff, #aa8cff 35%, #73e5ff);
+  background-clip: text;
+  color: transparent;
+  animation-delay: .29s;
+}
+
+.welcome button {
+  position: absolute;
+  right: max(4vw, 16px);
+  bottom: max(4vh, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  color: white;
+  font: 12px "JetBrains Mono", monospace;
+  background: #080b20b3;
+  border: 1px solid #ffffff38;
+  border-radius: 2rem;
+  cursor: pointer;
+}
+.welcome button:hover { background: #383368; }
+.welcome button:focus-visible { outline: 2px solid #97edff; }
+
+@media (max-aspect-ratio: 1/1) {
+  .welcome h1 { font-size: min(17vw, 12vh); }
+  .welcome-wave { height: 36%; width: 155%; }
+  .welcome-word { display: block; }
+  .welcome-word:last-child { margin-top: -.14em; }
+}
+
+@keyframes welcome-rise { from { transform: translateY(130%); } }
+@keyframes welcome-label { from { opacity: 0; transform: translateY(10px); } }
+@keyframes welcome-stars { from { opacity: 0; transform: scale(.72); } to { transform: scale(1.1); } }
+@keyframes welcome-settle { from { transform: scale(.93); } }
+@keyframes welcome-drift {
+  from { opacity: 0; transform: translateX(-10%) scaleY(.3); }
+  28% { opacity: 1; }
+  to { transform: translateX(9%) scaleY(1.1); }
+}
+@keyframes welcome-exit { to { transform: translateY(-101%); } }
